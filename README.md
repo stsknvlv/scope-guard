@@ -9,7 +9,7 @@ items it drafts a change request with a rough estimate and the impact on budget
 and timeline. A dashboard shows how much unpaid work has piled up, who asks
 for it, and how much the team is already building without approval.
 
-**Live demo:** https://scope-guard.vercel.app
+**Live demo:** https://scope-guard-demo.vercel.app
 
 The public demo runs on a synthetic project. It needs no accounts or keys, and
 visitors trigger no Notion or AI calls.

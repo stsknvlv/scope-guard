@@ -9,3 +9,5 @@ next-env.d.ts
 .claude/
 .notion-seed-state.json
 data/project.notion.json
+
+.vercel
