@@ -1,0 +1,382 @@
+{
+  "source": "gemini",
+  "model": "gemini-3.5-flash",
+  "generatedAt": "2026-12-10",
+  "assessments": [
+    {
+      "requestId": "REQ-001",
+      "verdict": "in",
+      "clauseIds": [
+        "2.1"
+      ],
+      "rationale": "Section 2.1 explicitly includes self-service password resets by email within patient account capabilities.",
+      "hours": 2
+    },
+    {
+      "requestId": "REQ-002",
+      "verdict": "in",
+      "clauseIds": [
+        "2.2"
+      ],
+      "rationale": "Section 2.2 explicitly covers online booking and slot visibility across the group's three clinic locations.",
+      "hours": 4
+    },
+    {
+      "requestId": "REQ-003",
+      "verdict": "out",
+      "clauseIds": [
+        "4.2",
+        "2.3"
+      ],
+      "rationale": "Section 4.2 explicitly excludes SMS notifications, limiting appointment reminders to email under Section 2.3.",
+      "hours": 16,
+      "changeRequest": {
+        "title": "Change request: Appointment reminders by SMS too",
+        "summary": "The client asks to send appointment reminders to patients via SMS.",
+        "hours": 16,
+        "cost": 1760,
+        "scheduleDays": 1,
+        "recommendation": "Recommend offering SMS integration as a change order to the current phase."
+      }
+    },
+    {
+      "requestId": "REQ-004",
+      "verdict": "in",
+      "clauseIds": [
+        "2.3"
+      ],
+      "rationale": "Section 2.3 states that the lead time for email appointment reminders is configurable.",
+      "hours": 1
+    },
+    {
+      "requestId": "REQ-005",
+      "verdict": "out",
+      "clauseIds": [
+        "4.3"
+      ],
+      "rationale": "Section 4.3 explicitly excludes localization and support for languages other than English.",
+      "hours": 40,
+      "changeRequest": {
+        "title": "Change request: Spanish version of the portal",
+        "summary": "The client asks to provide a full Spanish translation of the portal.",
+        "hours": 40,
+        "cost": 4400,
+        "scheduleDays": 2.5,
+        "recommendation": "Recommend scoping multi-language support as a separate project phase."
+      }
+    },
+    {
+      "requestId": "REQ-006",
+      "verdict": "in",
+      "clauseIds": [
+        "2.4"
+      ],
+      "rationale": "Section 2.4 includes displaying past treatment history from the practice management system, and adding practitioner details is a minor refinement of this deliverable.",
+      "hours": 6
+    },
+    {
+      "requestId": "REQ-007",
+      "verdict": "unclear",
+      "clauseIds": [
+        "2.6"
+      ],
+      "rationale": "Section 2.6 specifies exchanging text messages inside the portal, so adding photo attachments touches secure messaging but extends beyond text-only messaging.",
+      "hours": 12
+    },
+    {
+      "requestId": "REQ-008",
+      "verdict": "unclear",
+      "clauseIds": [
+        "2.5"
+      ],
+      "rationale": "Section 2.5 specifies card payments through Stripe Checkout, which supports Apple Pay, but configuring wallet payments goes beyond standard card payment wording.",
+      "hours": 8
+    },
+    {
+      "requestId": "REQ-009",
+      "verdict": "out",
+      "clauseIds": [
+        "4.4"
+      ],
+      "rationale": "Section 4.4 explicitly excludes insurance eligibility checks and claims.",
+      "hours": 40,
+      "changeRequest": {
+        "title": "Change request: Check insurance eligibility before booking",
+        "summary": "The client asks to verify patient insurance eligibility prior to appointment booking.",
+        "hours": 40,
+        "cost": 4400,
+        "scheduleDays": 2.5,
+        "recommendation": "Recommend deferring insurance integration to a separate project phase."
+      }
+    },
+    {
+      "requestId": "REQ-010",
+      "verdict": "out",
+      "clauseIds": [
+        "2.2"
+      ],
+      "rationale": "Section 2.2 explicitly restricts online booking to the group's three clinic locations.",
+      "hours": 16,
+      "changeRequest": {
+        "title": "Change request: Fourth location opening in January",
+        "summary": "The client asks to add a fourth clinic location to the portal's booking system.",
+        "hours": 16,
+        "cost": 1760,
+        "scheduleDays": 1,
+        "recommendation": "Recommend executing a change order to expand the location scope for the current phase."
+      }
+    },
+    {
+      "requestId": "REQ-011",
+      "verdict": "in",
+      "clauseIds": [
+        "2.7"
+      ],
+      "rationale": "Section 2.7 explicitly includes staff management of time off and schedule availability per location.",
+      "hours": 4
+    },
+    {
+      "requestId": "REQ-012",
+      "verdict": "out",
+      "clauseIds": [
+        "4.1"
+      ],
+      "rationale": "Section 4.1 explicitly excludes native mobile applications and app store publishing.",
+      "hours": 120,
+      "changeRequest": {
+        "title": "Change request: Native iPhone app",
+        "summary": "The client asks for a native iOS app available on the App Store.",
+        "hours": 120,
+        "cost": 13200,
+        "scheduleDays": 7,
+        "recommendation": "Recommend proposing native app development as a separate future phase."
+      }
+    },
+    {
+      "requestId": "REQ-013",
+      "verdict": "out",
+      "clauseIds": [
+        "2.8"
+      ],
+      "rationale": "Section 2.8 specifies a one-way sync of appointments into the PMS, so implementing bi-directional synchronization breaks this limit.",
+      "hours": 24,
+      "changeRequest": {
+        "title": "Change request: Sync cancellations back from the PMS",
+        "summary": "The client asks for bi-directional synchronization of cancellations between the PMS and the portal.",
+        "hours": 24,
+        "cost": 2640,
+        "scheduleDays": 1.5,
+        "recommendation": "Recommend addressing two-way PMS synchronization via a change order to the current phase."
+      }
+    },
+    {
+      "requestId": "REQ-014",
+      "verdict": "out",
+      "clauseIds": [
+        "3.1"
+      ],
+      "rationale": "Section 3.1 limits visual design to up to two rounds of revisions per page template.",
+      "hours": 12,
+      "changeRequest": {
+        "title": "Change request: Third round of homepage design changes",
+        "summary": "The client requests a third round of visual design revisions for the homepage.",
+        "hours": 12,
+        "cost": 1320,
+        "scheduleDays": 1,
+        "recommendation": "Recommend offering additional design revisions under a change order."
+      }
+    },
+    {
+      "requestId": "REQ-015",
+      "verdict": "out",
+      "clauseIds": [
+        "2.1"
+      ],
+      "rationale": "Section 2.1 covers individual patient accounts, whereas family or dependent account management is a new capability not mentioned in the SOW.",
+      "hours": 32,
+      "changeRequest": {
+        "title": "Change request: Family accounts",
+        "summary": "The client asks for family accounts so parents can manage and book for their children.",
+        "hours": 32,
+        "cost": 3520,
+        "scheduleDays": 2,
+        "recommendation": "Recommend proposing family account management as a separate project phase."
+      }
+    },
+    {
+      "requestId": "REQ-016",
+      "verdict": "in",
+      "clauseIds": [
+        "2.10"
+      ],
+      "rationale": "Section 2.10 requires patient-facing pages to meet WCAG 2.1 AA standards, making contrast and label corrections mandatory bug fixes.",
+      "hours": 8
+    },
+    {
+      "requestId": "REQ-017",
+      "verdict": "out",
+      "clauseIds": [
+        "4.6"
+      ],
+      "rationale": "Section 4.6 explicitly excludes copywriting, blog content creation, and SEO work.",
+      "hours": 16,
+      "changeRequest": {
+        "title": "Change request: Blog articles on dental hygiene",
+        "summary": "The client asks for monthly dental hygiene blog articles written for SEO.",
+        "hours": 16,
+        "cost": 1760,
+        "scheduleDays": 1,
+        "recommendation": "Recommend declining content creation services as outside our core agency offering."
+      }
+    },
+    {
+      "requestId": "REQ-018",
+      "verdict": "out",
+      "clauseIds": [
+        "4.7"
+      ],
+      "rationale": "Section 4.7 explicitly excludes video or audio telehealth consultations.",
+      "hours": 80,
+      "changeRequest": {
+        "title": "Change request: Video consultations for follow-ups",
+        "summary": "The client asks for video call functionality for post-treatment patient follow-ups.",
+        "hours": 80,
+        "cost": 8800,
+        "scheduleDays": 4.5,
+        "recommendation": "Recommend evaluating video consultation capabilities in a separate phase."
+      }
+    },
+    {
+      "requestId": "REQ-019",
+      "verdict": "out",
+      "clauseIds": [
+        "4.5"
+      ],
+      "rationale": "Section 4.5 explicitly excludes migrating accounts or data from the previous patient portal.",
+      "hours": 24,
+      "changeRequest": {
+        "title": "Change request: Import 4,000 accounts from the old portal",
+        "summary": "The client asks to migrate existing patient accounts from their legacy portal.",
+        "hours": 24,
+        "cost": 2640,
+        "scheduleDays": 1.5,
+        "recommendation": "Recommend executing a change order specifically covering legacy data migration."
+      }
+    },
+    {
+      "requestId": "REQ-020",
+      "verdict": "out",
+      "clauseIds": [
+        "2.2"
+      ],
+      "rationale": "Section 2.2 describes standard booking and cancellations, whereas an automated waitlist notification system is a new capability not mentioned in the SOW.",
+      "hours": 30,
+      "changeRequest": {
+        "title": "Change request: Waitlist for earlier slots",
+        "summary": "The client asks for a waitlist system to notify patients when appointment slots open up.",
+        "hours": 30,
+        "cost": 3300,
+        "scheduleDays": 2,
+        "recommendation": "Recommend scoping waitlist functionality for a future project phase."
+      }
+    },
+    {
+      "requestId": "REQ-021",
+      "verdict": "in",
+      "clauseIds": [
+        "2.11"
+      ],
+      "rationale": "Section 2.11 explicitly includes Google Analytics 4 setup with page views and a multi-step booking funnel.",
+      "hours": 4
+    },
+    {
+      "requestId": "REQ-022",
+      "verdict": "out",
+      "clauseIds": [
+        "2.7"
+      ],
+      "rationale": "Section 2.7 covers basic booking list visibility for staff but does not include custom monthly reporting or Excel exports.",
+      "hours": 16,
+      "changeRequest": {
+        "title": "Change request: Monthly no-show report",
+        "summary": "The client asks for an exportable monthly no-show report categorized by location.",
+        "hours": 16,
+        "cost": 1760,
+        "scheduleDays": 1,
+        "recommendation": "Recommend adding custom reporting as a change order to the current phase."
+      }
+    },
+    {
+      "requestId": "REQ-023",
+      "verdict": "out",
+      "clauseIds": [
+        "4.2"
+      ],
+      "rationale": "Section 4.2 explicitly excludes push notifications along with SMS and WhatsApp messaging.",
+      "hours": 16,
+      "changeRequest": {
+        "title": "Change request: Push notifications for schedule changes",
+        "summary": "The client asks to send push notifications when appointments are moved.",
+        "hours": 16,
+        "cost": 1760,
+        "scheduleDays": 1,
+        "recommendation": "Recommend retaining email notifications as scoped or adding push notifications in a future phase."
+      }
+    },
+    {
+      "requestId": "REQ-024",
+      "verdict": "in",
+      "clauseIds": [
+        "2.9"
+      ],
+      "rationale": "Section 2.9 requires responsive web functionality across current desktop and mobile browsers, so fixing layout breaks on small phones is an in-scope bug fix.",
+      "hours": 6
+    },
+    {
+      "requestId": "REQ-025",
+      "verdict": "out",
+      "clauseIds": [],
+      "rationale": "No clause in the SOW covers patient loyalty programs or rewards systems, making this a completely new capability.",
+      "hours": 40,
+      "changeRequest": {
+        "title": "Change request: Loyalty points for regular check-ups",
+        "summary": "The client asks to implement a loyalty points system for patients booking regular check-ups.",
+        "hours": 40,
+        "cost": 4400,
+        "scheduleDays": 2.5,
+        "recommendation": "Recommend proposing a loyalty program feature in a separate project phase."
+      }
+    },
+    {
+      "requestId": "REQ-026",
+      "verdict": "unclear",
+      "clauseIds": [
+        "2.5"
+      ],
+      "rationale": "Section 2.5 includes receiving an emailed receipt after payment, but generating and attaching a formal PDF document goes beyond standard Stripe receipt emails.",
+      "hours": 8
+    },
+    {
+      "requestId": "REQ-027",
+      "verdict": "out",
+      "clauseIds": [
+        "2.6"
+      ],
+      "rationale": "Section 2.6 limits messaging to one conversation per patient, making bulk broadcast messaging a new capability that breaks this standard conversation model.",
+      "hours": 20,
+      "changeRequest": {
+        "title": "Change request: Bulk message all patients about closures",
+        "summary": "The client asks for a bulk messaging tool to notify all patients of clinic closures simultaneously.",
+        "hours": 20,
+        "cost": 2200,
+        "scheduleDays": 1.5,
+        "recommendation": "Recommend scoping broadcast messaging as a change order for the current phase."
+      }
+    }
+  ],
+  "agreement": {
+    "heuristic": 24,
+    "gemini": 24,
+    "total": 27
+  }
+}
