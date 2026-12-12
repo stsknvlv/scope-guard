@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { changeRequestMarkdown, heuristicAssess, matchClauses, scheduleDays } from "../lib/classify";
 import { demoProject } from "../lib/demo";
-import { cumulative, rows, summary } from "../lib/metrics";
+import { cumulative, rows, summary, totalWeeks, weeks } from "../lib/metrics";
 import type { Analysis } from "../lib/types";
 
 const project = demoProject();
@@ -42,7 +42,7 @@ test("matching is on whole words", () => {
 
 test("the heuristic agrees with the hand labels on most of the demo log", () => {
   const ok = project.requests.filter((r) => check(r.title, r.body).verdict === r.expected).length;
-  assert.ok(ok >= 24, `only ${ok} of ${project.requests.length}`);
+  assert.ok(ok >= project.requests.length * 0.8, `only ${ok} of ${project.requests.length}`);
 });
 
 test("cost and timeline are computed from hours, rate and capacity", () => {
@@ -63,6 +63,7 @@ test("summary leaves declined requests out and counts work built without a CR", 
   assert.equal(s.outHours, liveOut);
   assert.ok(s.leakedHours > 0 && s.leakedHours <= s.outHours + s.unclearHours);
   const pts = cumulative(project, all);
-  assert.equal(pts.length, 12);
+  assert.equal(pts.length, weeks(project));
+  assert.ok(weeks(project) < totalWeeks(project));
   assert.equal(pts[pts.length - 1].out, s.outHours);
 });

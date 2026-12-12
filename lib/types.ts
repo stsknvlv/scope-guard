@@ -38,6 +38,7 @@ export interface Project {
   vendor: string;
   start: string;
   end: string;
+  asOf: string; // the log is a snapshot taken on this date (requests after it do not exist yet)
   rate: number; // USD per hour
   budgetHours: number; // fixed-price budget in hours
   dailyCapacity: number; // team hours per working day, for schedule impact

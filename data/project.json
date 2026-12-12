@@ -5,6 +5,7 @@
   "vendor": "Lantern Digital",
   "start": "2026-09-07",
   "end": "2026-11-27",
+  "asOf": "2026-11-06",
   "rate": 110,
   "budgetHours": 1080,
   "dailyCapacity": 18,
@@ -362,16 +363,46 @@
     },
     {
       "id": "REQ-002",
-      "title": "One booking calendar for all three locations",
+      "title": "Show all three locations in booking",
       "body": "Booking should let patients pick any of our three locations and see the free slots there.",
       "from": "Mark Chen (practice manager)",
       "channel": "Email",
       "status": "Done",
       "expected": "in",
-      "date": "2026-09-10"
+      "date": "2026-09-08"
     },
     {
       "id": "REQ-003",
+      "title": "Clinic address in the confirmation email",
+      "body": "The booking confirmation email should include the clinic address and a map link.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "REQ-004",
+      "title": "Use our brand colours in the header",
+      "body": "Please use our teal and navy in the portal header and buttons instead of the default blue.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Meeting",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-09-10"
+    },
+    {
+      "id": "REQ-005",
+      "title": "Phone number field in the profile",
+      "body": "Add a mobile phone number field to the patient profile so the front desk can call if needed.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-09-11"
+    },
+    {
+      "id": "REQ-006",
       "title": "Appointment reminders by SMS too",
       "body": "Half our patients never read email. Can reminders also go out as an SMS the day before?",
       "from": "Dr. Lena Ortiz (owner)",
@@ -381,37 +412,97 @@
       "date": "2026-09-14"
     },
     {
-      "id": "REQ-004",
+      "id": "REQ-007",
       "title": "Reminder 48 hours ahead instead of 24",
       "body": "We would like the reminder to go out two days before the appointment, not one.",
       "from": "Priya Nair (front desk lead)",
       "channel": "Slack",
       "status": "Done",
       "expected": "in",
+      "date": "2026-09-15"
+    },
+    {
+      "id": "REQ-008",
+      "title": "Larger logo on the login page",
+      "body": "The logo on the login page looks small on desktop. Can we make it bigger?",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
       "date": "2026-09-16"
     },
     {
-      "id": "REQ-005",
-      "title": "Spanish version of the portal",
-      "body": "About a third of our patients prefer Spanish. We need the whole portal in Spanish as well.",
-      "from": "Dr. Lena Ortiz (owner)",
-      "channel": "Meeting",
-      "status": "New",
-      "expected": "out",
-      "date": "2026-09-22"
-    },
-    {
-      "id": "REQ-006",
+      "id": "REQ-009",
       "title": "Show dentist name in treatment history",
       "body": "In the treatment history, show which dentist did each treatment and the date.",
       "from": "Mark Chen (practice manager)",
       "channel": "Email",
       "status": "Done",
       "expected": "in",
+      "date": "2026-09-17"
+    },
+    {
+      "id": "REQ-010",
+      "title": "Ask for confirmation before cancelling",
+      "body": "When a patient taps cancel on an appointment, ask them to confirm first. Two people cancelled by accident this week.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-09-18"
+    },
+    {
+      "id": "REQ-011",
+      "title": "Spanish version of the portal",
+      "body": "About a third of our patients prefer Spanish. We need the whole portal in Spanish as well.",
+      "from": "Dr. Lena Ortiz (owner)",
+      "channel": "Meeting",
+      "status": "New",
+      "expected": "out",
+      "date": "2026-09-21"
+    },
+    {
+      "id": "REQ-012",
+      "title": "Invoices sorted newest first",
+      "body": "The invoice list in the patient area should show the newest invoice first.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "REQ-013",
+      "title": "20-minute slots for hygiene visits",
+      "body": "Hygiene visits are 20 minutes, not 30. Staff need a slot template for that at each location.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Call",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-09-23"
+    },
+    {
+      "id": "REQ-014",
+      "title": "Clinic name in reminder subject lines",
+      "body": "Reminder emails should have the clinic name in the subject so patients know which location it is.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
       "date": "2026-09-24"
     },
     {
-      "id": "REQ-007",
+      "id": "REQ-015",
+      "title": "Relax the password rules",
+      "body": "Patients complain the password rules are too strict. Eight characters is enough for us.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-09-25"
+    },
+    {
+      "id": "REQ-016",
       "title": "Patients attach photos to messages",
       "body": "Patients want to attach a photo of the problem tooth when they message the front desk.",
       "from": "Priya Nair (front desk lead)",
@@ -421,7 +512,17 @@
       "date": "2026-09-28"
     },
     {
-      "id": "REQ-008",
+      "id": "REQ-017",
+      "title": "Unread badge on messages",
+      "body": "Show a badge with the number of unread messages in the portal menu.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "REQ-018",
       "title": "Apple Pay at checkout",
       "body": "Can patients pay invoices with Apple Pay? Most of them are on iPhones.",
       "from": "Dr. Lena Ortiz (owner)",
@@ -431,67 +532,137 @@
       "date": "2026-09-30"
     },
     {
-      "id": "REQ-009",
+      "id": "REQ-019",
       "title": "Check insurance eligibility before booking",
       "body": "Before a patient books, check with their insurer whether the treatment is covered.",
       "from": "Mark Chen (practice manager)",
       "channel": "Meeting",
       "status": "New",
       "expected": "out",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "REQ-020",
+      "title": "Booking page is slow on mobile data",
+      "body": "On 4G the booking page takes about eight seconds to show the free slots. Can you look at it?",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
       "date": "2026-10-02"
     },
     {
-      "id": "REQ-010",
+      "id": "REQ-021",
       "title": "Fourth location opening in January",
       "body": "We open a fourth clinic in January. It needs to be bookable from day one.",
       "from": "Dr. Lena Ortiz (owner)",
       "channel": "Call",
       "status": "New",
       "expected": "out",
-      "date": "2026-10-06"
+      "date": "2026-10-05"
     },
     {
-      "id": "REQ-011",
+      "id": "REQ-022",
       "title": "Block staff holidays in admin",
       "body": "Staff need to block their holidays and time off in the admin so nobody books them.",
       "from": "Mark Chen (practice manager)",
       "channel": "Slack",
       "status": "Done",
       "expected": "in",
+      "date": "2026-10-06"
+    },
+    {
+      "id": "REQ-023",
+      "title": "Filter upcoming bookings by location",
+      "body": "In the staff admin, let us filter the list of upcoming bookings by location.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-10-06"
+    },
+    {
+      "id": "REQ-024",
+      "title": "Amex cards are declined at checkout",
+      "body": "A patient with an Amex card could not pay an invoice. Visa and Mastercard work.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
       "date": "2026-10-07"
     },
     {
-      "id": "REQ-012",
-      "title": "Native iPhone app",
-      "body": "Patients keep asking for an iPhone app they can download from the App Store.",
-      "from": "Dr. Lena Ortiz (owner)",
-      "channel": "Meeting",
-      "status": "New",
-      "expected": "out",
+      "id": "REQ-025",
+      "title": "Invoice number on the receipt",
+      "body": "The emailed receipt should show the invoice number so our bookkeeper can match it.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-10-08"
+    },
+    {
+      "id": "REQ-026",
+      "title": "Help text for the email field on sign-up",
+      "body": "Patients type their name into the email field. Add a short hint under it.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
       "date": "2026-10-09"
     },
     {
-      "id": "REQ-013",
+      "id": "REQ-027",
       "title": "Sync cancellations back from the PMS",
       "body": "When we cancel in the PMS, it should also disappear from the portal, so the sync must go both ways.",
       "from": "Mark Chen (practice manager)",
       "channel": "Email",
-      "status": "In progress",
+      "status": "New",
       "expected": "out",
-      "date": "2026-10-13"
+      "date": "2026-10-12"
     },
     {
-      "id": "REQ-014",
+      "id": "REQ-028",
       "title": "Third round of homepage design changes",
       "body": "We showed the homepage to the board and they want another round of changes to the look.",
       "from": "Sam Okafor (marketing)",
       "channel": "Meeting",
       "status": "Done",
       "expected": "out",
+      "date": "2026-10-13"
+    },
+    {
+      "id": "REQ-029",
+      "title": "Highlight today in the booking calendar",
+      "body": "Highlight today's date in the booking calendar so patients do not miss it.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-10-14"
+    },
+    {
+      "id": "REQ-030",
+      "title": "Contrast fixes after accessibility audit",
+      "body": "Our audit found low contrast on buttons and missing labels for screen readers. Please fix.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
       "date": "2026-10-15"
     },
     {
-      "id": "REQ-015",
+      "id": "REQ-031",
+      "title": "Cookie consent banner for analytics",
+      "body": "Our lawyer wants a cookie consent banner before Google Analytics starts tracking visitors.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Email",
+      "status": "In progress",
+      "expected": "unclear",
+      "date": "2026-10-16"
+    },
+    {
+      "id": "REQ-032",
       "title": "Family accounts",
       "body": "Parents should book for their children from one account instead of creating one per child.",
       "from": "Priya Nair (front desk lead)",
@@ -501,124 +672,174 @@
       "date": "2026-10-19"
     },
     {
-      "id": "REQ-016",
-      "title": "Contrast fixes after accessibility audit",
-      "body": "Our audit found low contrast on buttons and missing labels for screen readers. Please fix.",
-      "from": "Mark Chen (practice manager)",
-      "channel": "Email",
+      "id": "REQ-033",
+      "title": "Friendlier wording in the reminder email",
+      "body": "Please soften the wording of the reminder email. Our patients find it too formal.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
       "status": "Done",
       "expected": "in",
-      "date": "2026-10-21"
+      "date": "2026-10-20"
     },
     {
-      "id": "REQ-017",
+      "id": "REQ-034",
       "title": "Blog articles on dental hygiene",
       "body": "Could your team write four blog articles a month for SEO?",
       "from": "Sam Okafor (marketing)",
       "channel": "Email",
       "status": "Declined",
       "expected": "out",
-      "date": "2026-10-23"
+      "date": "2026-10-21"
     },
     {
-      "id": "REQ-018",
-      "title": "Video consultations for follow-ups",
-      "body": "Short video calls for post-treatment follow-ups would save patients a trip.",
-      "from": "Dr. Lena Ortiz (owner)",
-      "channel": "Meeting",
-      "status": "New",
-      "expected": "out",
-      "date": "2026-10-27"
+      "id": "REQ-035",
+      "title": "Half-day time off in the admin",
+      "body": "Staff sometimes take only the morning off. Let them block half a day.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-10-22"
     },
     {
-      "id": "REQ-019",
+      "id": "REQ-036",
       "title": "Import 4,000 accounts from the old portal",
       "body": "We want all existing accounts from the previous portal moved over so nobody has to sign up again.",
       "from": "Mark Chen (practice manager)",
       "channel": "Call",
       "status": "In progress",
       "expected": "out",
-      "date": "2026-10-29"
+      "date": "2026-10-23"
     },
     {
-      "id": "REQ-020",
+      "id": "REQ-037",
+      "title": "Next appointment on the home screen",
+      "body": "After login, show the patient's next appointment at the top of the home screen.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-10-23"
+    },
+    {
+      "id": "REQ-038",
       "title": "Waitlist for earlier slots",
       "body": "If a slot frees up, notify patients on a waitlist so they can grab the earlier time.",
       "from": "Priya Nair (front desk lead)",
       "channel": "Slack",
       "status": "New",
-      "expected": "out",
-      "date": "2026-11-02"
+      "expected": "unclear",
+      "date": "2026-10-26"
     },
     {
-      "id": "REQ-021",
-      "title": "Booking funnel in Google Analytics",
-      "body": "Make sure we can see in Google Analytics where people drop out of booking.",
-      "from": "Sam Okafor (marketing)",
-      "channel": "Email",
-      "status": "Done",
-      "expected": "in",
-      "date": "2026-11-04"
-    },
-    {
-      "id": "REQ-022",
-      "title": "Monthly no-show report",
-      "body": "The practice manager needs a monthly report of no-shows per location, exportable to Excel.",
-      "from": "Mark Chen (practice manager)",
-      "channel": "Meeting",
-      "status": "New",
-      "expected": "out",
-      "date": "2026-11-10"
-    },
-    {
-      "id": "REQ-023",
-      "title": "Push notifications for schedule changes",
-      "body": "Send a push notification when the clinic moves an appointment.",
-      "from": "Dr. Lena Ortiz (owner)",
-      "channel": "Call",
-      "status": "New",
-      "expected": "out",
-      "date": "2026-11-12"
-    },
-    {
-      "id": "REQ-024",
-      "title": "Booking page breaks on small phones",
-      "body": "On small Android phones the booking page layout breaks and the confirm button is hidden.",
-      "from": "Priya Nair (front desk lead)",
-      "channel": "Slack",
-      "status": "Done",
-      "expected": "in",
-      "date": "2026-11-16"
-    },
-    {
-      "id": "REQ-025",
-      "title": "Loyalty points for regular check-ups",
-      "body": "Reward patients with points for every check-up they book on time.",
-      "from": "Sam Okafor (marketing)",
-      "channel": "Meeting",
-      "status": "New",
-      "expected": "out",
-      "date": "2026-11-18"
-    },
-    {
-      "id": "REQ-026",
+      "id": "REQ-039",
       "title": "PDF receipts after card payment",
       "body": "After paying by card, the patient should get the receipt by email as a PDF.",
       "from": "Mark Chen (practice manager)",
       "channel": "Email",
       "status": "Done",
       "expected": "in",
-      "date": "2026-11-24"
+      "date": "2026-10-27"
     },
     {
-      "id": "REQ-027",
-      "title": "Bulk message all patients about closures",
+      "id": "REQ-040",
+      "title": "Booking funnel in Google Analytics",
+      "body": "Make sure we can see in Google Analytics where people drop out of booking.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-10-28"
+    },
+    {
+      "id": "REQ-041",
+      "title": "Keep the same dentist when rescheduling",
+      "body": "When a patient reschedules, the same dentist should be preselected.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "REQ-042",
+      "title": "Typo in the treatment history title",
+      "body": "The treatment history page title says 'Treatements'. Please fix.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-10-30"
+    },
+    {
+      "id": "REQ-043",
+      "title": "Monthly no-show report",
+      "body": "The practice manager needs a monthly report of no-shows per location, exportable to Excel.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Meeting",
+      "status": "New",
+      "expected": "unclear",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "REQ-044",
+      "title": "Message all patients about a closure",
       "body": "Front desk needs to message all patients at once when a clinic closes for the day.",
       "from": "Priya Nair (front desk lead)",
       "channel": "Slack",
       "status": "New",
       "expected": "unclear",
-      "date": "2026-11-26"
+      "date": "2026-11-03"
+    },
+    {
+      "id": "REQ-045",
+      "title": "Booking page breaks on small phones",
+      "body": "On small Android phones the booking page layout breaks and the confirm button is hidden.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-11-03"
+    },
+    {
+      "id": "REQ-046",
+      "title": "Screen reader skips booking errors",
+      "body": "A patient using a screen reader says the form errors on the booking page are not announced.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-11-04"
+    },
+    {
+      "id": "REQ-047",
+      "title": "Open next month's slots from a template",
+      "body": "Staff want to open all slots for next month from a slot template in one go.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "status": "In progress",
+      "expected": "in",
+      "date": "2026-11-05"
+    },
+    {
+      "id": "REQ-048",
+      "title": "Patient asks to delete their account",
+      "body": "A patient wrote that they want their account and data deleted. Can they do it themselves?",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Email",
+      "status": "New",
+      "expected": "unclear",
+      "date": "2026-11-05"
+    },
+    {
+      "id": "REQ-049",
+      "title": "Receipts land in spam",
+      "body": "Several patients say the emailed receipts end up in their spam folder.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "status": "Done",
+      "expected": "in",
+      "date": "2026-11-06"
     }
   ]
 }

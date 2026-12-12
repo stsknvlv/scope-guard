@@ -125,33 +125,64 @@ const MARKETING = "Sam Okafor (marketing)";
 type Row = [number, number, string, string, string, ScopeRequest["channel"], ScopeRequest["status"], ScopeRequest["expected"]];
 
 const rows: Row[] = [
+  // week 1
   [1, 1, "Password reset by email", "Patients forget passwords all the time. Please make sure they can reset it themselves by email.", DESK, "Meeting", "Done", "in"],
-  [1, 3, "One booking calendar for all three locations", "Booking should let patients pick any of our three locations and see the free slots there.", MANAGER, "Email", "Done", "in"],
+  [1, 1, "Show all three locations in booking", "Booking should let patients pick any of our three locations and see the free slots there.", MANAGER, "Email", "Done", "in"],
+  [1, 2, "Clinic address in the confirmation email", "The booking confirmation email should include the clinic address and a map link.", MANAGER, "Email", "Done", "in"],
+  [1, 3, "Use our brand colours in the header", "Please use our teal and navy in the portal header and buttons instead of the default blue.", MARKETING, "Meeting", "Done", "in"],
+  [1, 4, "Phone number field in the profile", "Add a mobile phone number field to the patient profile so the front desk can call if needed.", DESK, "Slack", "Done", "in"],
+  // week 2
   [2, 0, "Appointment reminders by SMS too", "Half our patients never read email. Can reminders also go out as an SMS the day before?", OWNER, "Call", "In progress", "out"],
-  [2, 2, "Reminder 48 hours ahead instead of 24", "We would like the reminder to go out two days before the appointment, not one.", DESK, "Slack", "Done", "in"],
-  [3, 1, "Spanish version of the portal", "About a third of our patients prefer Spanish. We need the whole portal in Spanish as well.", OWNER, "Meeting", "New", "out"],
-  [3, 3, "Show dentist name in treatment history", "In the treatment history, show which dentist did each treatment and the date.", MANAGER, "Email", "Done", "in"],
+  [2, 1, "Reminder 48 hours ahead instead of 24", "We would like the reminder to go out two days before the appointment, not one.", DESK, "Slack", "Done", "in"],
+  [2, 2, "Larger logo on the login page", "The logo on the login page looks small on desktop. Can we make it bigger?", MARKETING, "Slack", "Done", "in"],
+  [2, 3, "Show dentist name in treatment history", "In the treatment history, show which dentist did each treatment and the date.", MANAGER, "Email", "Done", "in"],
+  [2, 4, "Ask for confirmation before cancelling", "When a patient taps cancel on an appointment, ask them to confirm first. Two people cancelled by accident this week.", DESK, "Slack", "Done", "in"],
+  // week 3
+  [3, 0, "Spanish version of the portal", "About a third of our patients prefer Spanish. We need the whole portal in Spanish as well.", OWNER, "Meeting", "New", "out"],
+  [3, 1, "Invoices sorted newest first", "The invoice list in the patient area should show the newest invoice first.", MANAGER, "Email", "Done", "in"],
+  [3, 2, "20-minute slots for hygiene visits", "Hygiene visits are 20 minutes, not 30. Staff need a slot template for that at each location.", MANAGER, "Call", "Done", "in"],
+  [3, 3, "Clinic name in reminder subject lines", "Reminder emails should have the clinic name in the subject so patients know which location it is.", DESK, "Email", "Done", "in"],
+  [3, 4, "Relax the password rules", "Patients complain the password rules are too strict. Eight characters is enough for us.", DESK, "Slack", "Done", "in"],
+  // week 4
   [4, 0, "Patients attach photos to messages", "Patients want to attach a photo of the problem tooth when they message the front desk.", DESK, "Slack", "In progress", "unclear"],
+  [4, 1, "Unread badge on messages", "Show a badge with the number of unread messages in the portal menu.", DESK, "Slack", "Done", "in"],
   [4, 2, "Apple Pay at checkout", "Can patients pay invoices with Apple Pay? Most of them are on iPhones.", OWNER, "Email", "Done", "unclear"],
-  [4, 4, "Check insurance eligibility before booking", "Before a patient books, check with their insurer whether the treatment is covered.", MANAGER, "Meeting", "New", "out"],
-  [5, 1, "Fourth location opening in January", "We open a fourth clinic in January. It needs to be bookable from day one.", OWNER, "Call", "New", "out"],
-  [5, 2, "Block staff holidays in admin", "Staff need to block their holidays and time off in the admin so nobody books them.", MANAGER, "Slack", "Done", "in"],
-  [5, 4, "Native iPhone app", "Patients keep asking for an iPhone app they can download from the App Store.", OWNER, "Meeting", "New", "out"],
-  [6, 1, "Sync cancellations back from the PMS", "When we cancel in the PMS, it should also disappear from the portal, so the sync must go both ways.", MANAGER, "Email", "In progress", "out"],
-  [6, 3, "Third round of homepage design changes", "We showed the homepage to the board and they want another round of changes to the look.", MARKETING, "Meeting", "Done", "out"],
+  [4, 3, "Check insurance eligibility before booking", "Before a patient books, check with their insurer whether the treatment is covered.", MANAGER, "Meeting", "New", "out"],
+  [4, 4, "Booking page is slow on mobile data", "On 4G the booking page takes about eight seconds to show the free slots. Can you look at it?", MANAGER, "Email", "Done", "in"],
+  // week 5
+  [5, 0, "Fourth location opening in January", "We open a fourth clinic in January. It needs to be bookable from day one.", OWNER, "Call", "New", "out"],
+  [5, 1, "Block staff holidays in admin", "Staff need to block their holidays and time off in the admin so nobody books them.", MANAGER, "Slack", "Done", "in"],
+  [5, 1, "Filter upcoming bookings by location", "In the staff admin, let us filter the list of upcoming bookings by location.", DESK, "Slack", "Done", "in"],
+  [5, 2, "Amex cards are declined at checkout", "A patient with an Amex card could not pay an invoice. Visa and Mastercard work.", MANAGER, "Email", "Done", "in"],
+  [5, 3, "Invoice number on the receipt", "The emailed receipt should show the invoice number so our bookkeeper can match it.", MANAGER, "Email", "Done", "in"],
+  [5, 4, "Help text for the email field on sign-up", "Patients type their name into the email field. Add a short hint under it.", DESK, "Slack", "Done", "in"],
+  // week 6
+  [6, 0, "Sync cancellations back from the PMS", "When we cancel in the PMS, it should also disappear from the portal, so the sync must go both ways.", MANAGER, "Email", "New", "out"],
+  [6, 1, "Third round of homepage design changes", "We showed the homepage to the board and they want another round of changes to the look.", MARKETING, "Meeting", "Done", "out"],
+  [6, 2, "Highlight today in the booking calendar", "Highlight today's date in the booking calendar so patients do not miss it.", DESK, "Slack", "Done", "in"],
+  [6, 3, "Contrast fixes after accessibility audit", "Our audit found low contrast on buttons and missing labels for screen readers. Please fix.", MANAGER, "Email", "Done", "in"],
+  [6, 4, "Cookie consent banner for analytics", "Our lawyer wants a cookie consent banner before Google Analytics starts tracking visitors.", MARKETING, "Email", "In progress", "unclear"],
+  // week 7
   [7, 0, "Family accounts", "Parents should book for their children from one account instead of creating one per child.", DESK, "Call", "In progress", "unclear"],
-  [7, 2, "Contrast fixes after accessibility audit", "Our audit found low contrast on buttons and missing labels for screen readers. Please fix.", MANAGER, "Email", "Done", "in"],
-  [7, 4, "Blog articles on dental hygiene", "Could your team write four blog articles a month for SEO?", MARKETING, "Email", "Declined", "out"],
-  [8, 1, "Video consultations for follow-ups", "Short video calls for post-treatment follow-ups would save patients a trip.", OWNER, "Meeting", "New", "out"],
-  [8, 3, "Import 4,000 accounts from the old portal", "We want all existing accounts from the previous portal moved over so nobody has to sign up again.", MANAGER, "Call", "In progress", "out"],
-  [9, 0, "Waitlist for earlier slots", "If a slot frees up, notify patients on a waitlist so they can grab the earlier time.", DESK, "Slack", "New", "out"],
-  [9, 2, "Booking funnel in Google Analytics", "Make sure we can see in Google Analytics where people drop out of booking.", MARKETING, "Email", "Done", "in"],
-  [10, 1, "Monthly no-show report", "The practice manager needs a monthly report of no-shows per location, exportable to Excel.", MANAGER, "Meeting", "New", "out"],
-  [10, 3, "Push notifications for schedule changes", "Send a push notification when the clinic moves an appointment.", OWNER, "Call", "New", "out"],
-  [11, 0, "Booking page breaks on small phones", "On small Android phones the booking page layout breaks and the confirm button is hidden.", DESK, "Slack", "Done", "in"],
-  [11, 2, "Loyalty points for regular check-ups", "Reward patients with points for every check-up they book on time.", MARKETING, "Meeting", "New", "out"],
-  [12, 1, "PDF receipts after card payment", "After paying by card, the patient should get the receipt by email as a PDF.", MANAGER, "Email", "Done", "in"],
-  [12, 3, "Bulk message all patients about closures", "Front desk needs to message all patients at once when a clinic closes for the day.", DESK, "Slack", "New", "unclear"],
+  [7, 1, "Friendlier wording in the reminder email", "Please soften the wording of the reminder email. Our patients find it too formal.", DESK, "Slack", "Done", "in"],
+  [7, 2, "Blog articles on dental hygiene", "Could your team write four blog articles a month for SEO?", MARKETING, "Email", "Declined", "out"],
+  [7, 3, "Half-day time off in the admin", "Staff sometimes take only the morning off. Let them block half a day.", MANAGER, "Slack", "Done", "in"],
+  [7, 4, "Import 4,000 accounts from the old portal", "We want all existing accounts from the previous portal moved over so nobody has to sign up again.", MANAGER, "Call", "In progress", "out"],
+  [7, 4, "Next appointment on the home screen", "After login, show the patient's next appointment at the top of the home screen.", DESK, "Slack", "Done", "in"],
+  // week 8
+  [8, 0, "Waitlist for earlier slots", "If a slot frees up, notify patients on a waitlist so they can grab the earlier time.", DESK, "Slack", "New", "unclear"],
+  [8, 1, "PDF receipts after card payment", "After paying by card, the patient should get the receipt by email as a PDF.", MANAGER, "Email", "Done", "in"],
+  [8, 2, "Booking funnel in Google Analytics", "Make sure we can see in Google Analytics where people drop out of booking.", MARKETING, "Email", "Done", "in"],
+  [8, 3, "Keep the same dentist when rescheduling", "When a patient reschedules, the same dentist should be preselected.", DESK, "Slack", "Done", "in"],
+  [8, 4, "Typo in the treatment history title", "The treatment history page title says 'Treatements'. Please fix.", MANAGER, "Slack", "Done", "in"],
+  // week 9
+  [9, 0, "Monthly no-show report", "The practice manager needs a monthly report of no-shows per location, exportable to Excel.", MANAGER, "Meeting", "New", "unclear"],
+  [9, 1, "Message all patients about a closure", "Front desk needs to message all patients at once when a clinic closes for the day.", DESK, "Slack", "New", "unclear"],
+  [9, 1, "Booking page breaks on small phones", "On small Android phones the booking page layout breaks and the confirm button is hidden.", DESK, "Slack", "Done", "in"],
+  [9, 2, "Screen reader skips booking errors", "A patient using a screen reader says the form errors on the booking page are not announced.", MANAGER, "Email", "Done", "in"],
+  [9, 3, "Open next month's slots from a template", "Staff want to open all slots for next month from a slot template in one go.", MANAGER, "Slack", "In progress", "in"],
+  [9, 3, "Patient asks to delete their account", "A patient wrote that they want their account and data deleted. Can they do it themselves?", DESK, "Email", "New", "unclear"],
+  [9, 4, "Receipts land in spam", "Several patients say the emailed receipts end up in their spam folder.", MANAGER, "Email", "Done", "in"],
 ];
 
 const START = "2026-09-07"; // Monday of week 1
@@ -170,6 +201,7 @@ export function demoProject(): Project {
     vendor: "Lantern Digital",
     start: START,
     end: "2026-11-27",
+    asOf: "2026-11-06", // a snapshot at the end of week 9 of 12
     rate: 110,
     budgetHours: 1080, // 12 weeks x 18 team hours per working day
     dailyCapacity: 18,

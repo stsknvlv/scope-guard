@@ -48,7 +48,7 @@ For each request decide:
 For each request return:
 - clauseIds: the SOW clause ids the verdict relies on, most relevant first (empty only if no clause is relevant).
 - rationale: 1 or 2 plain sentences that cite the clause by number ("Section 4.2 excludes ...").
-- hours: a rough effort estimate in whole hours for a 3-person web team, for the request alone.
+- hours: a realistic effort estimate in whole hours for a 3-person web team that already knows the codebase, covering design, build, test and release of this request alone. Typical sizes: a copy or config tweak 1-2h, a small UI change 3-6h, a new screen or integration point 12-30h. Do not inflate or pad.
 - For "out" only: summary (one sentence, what the client asks, in their terms) and recommendation (one sentence: separate phase, change to current phase, or decline).
 No marketing words, no exclamation marks.
 

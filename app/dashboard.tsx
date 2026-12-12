@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Check, Code2, Copy, Hammer, Inbox, ScrollText, Search, ShieldAlert, ShieldCheck, Sparkles, TriangleAlert, CircleHelp } from "lucide-react";
 import { changeRequestMarkdown, heuristicAssess, matchClauses } from "../lib/classify";
-import { byRequester, clausePressure, cumulative, fmtH, fmtUsd, rows, summary, type Row } from "../lib/metrics";
+import { byRequester, clausePressure, cumulative, fmtH, fmtUsd, rows, summary, totalWeeks, weeks, type Row } from "../lib/metrics";
 import { VERDICT_LABEL, type Analysis, type Assessment, type Clause, type Project, type Verdict } from "../lib/types";
 
 // Set NEXT_PUBLIC_REPO_URL in Vercel to show the source link.
@@ -75,12 +75,12 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
       <main className="content">
         <section className="hero">
           <div>
-            <p className="eyebrow">{project.client} · {project.name} · fixed price {project.budgetHours}h</p>
+            <p className="eyebrow">{project.client} · {project.name} · fixed price {project.budgetHours}h · week {weeks(project)} of {totalWeeks(project)}</p>
             <h1>The client has asked for <em>{fmtH(s.outHours)}</em> of work the price does not cover.</h1>
             <p className="lede">
               {s.count.out} of {s.count.total} requests in the Notion log fall outside the signed SOW: <strong>{fmtUsd(s.outCost)}</strong> at ${project.rate}/h,{" "}
               <strong>{pct(s.budgetShare)}</strong> of the budget and about <strong>{s.scheduleDays} working days</strong>.{" "}
-              {s.leakedCount > 0 && <>The team is already building <strong>{fmtH(s.leakedHours)}</strong> of out-of-scope or unconfirmed work without a change request.</>}
+              {s.leakedCount > 0 && <><strong>{fmtH(s.leakedHours)}</strong> of out-of-scope or unconfirmed work is already in progress or done without a change request.</>}
             </p>
           </div>
           <BudgetBars project={project} s={s} />
@@ -90,7 +90,7 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
           <div className="card stat">
             <div><Inbox size={15} /> Requests logged</div>
             <strong>{s.count.total}</strong>
-            <small>{fmtDate(project.start)} – {fmtDate(project.end)}, {s.count.declined} declined</small>
+            <small>{fmtDate(project.start)} – {fmtDate(project.asOf)}, {s.count.declined} declined</small>
           </div>
           <div className="card stat out">
             <div><TriangleAlert size={15} /> Out of scope</div>
@@ -246,7 +246,7 @@ function BudgetBars({ project, s }: { project: Project; s: ReturnType<typeof sum
         <span><i className="key out" />Out of scope +{fmtH(s.outHours)}</span>
         <span><i className="key unclear" />Unclear +{fmtH(s.unclearHours)}</span>
       </div>
-      <p>If every request is built, the project grows by {pct((s.outHours + s.unclearHours) / project.budgetHours)} at the same fixed price.</p>
+      <p>If every open request is built, the project grows by {pct((s.outHours + s.unclearHours) / project.budgetHours)} at the same fixed price.</p>
     </div>
   );
 }
@@ -284,7 +284,7 @@ function CreepChart({ points, budget }: { points: ReturnType<typeof cumulative>;
         ))}
         <text className="annot out" x={x(last.week) + 8} y={y(last.out / 2) + 4}>{fmtH(last.out)} out</text>
         <text className="annot" x={x(last.week) + 8} y={y(last.out + last.unclear / 2) + 4}>{fmtH(last.unclear)} unclear</text>
-        <text className="annot" x={x(last.week) + 8} y={y(last.leaked) + 4}>{fmtH(last.leaked)} built</text>
+        <text className="annot" x={x(last.week) + 8} y={y(last.leaked) + 4 + (Math.abs(y(last.leaked) - y(last.out / 2)) < 16 ? 16 : 0)}>{fmtH(last.leaked)} built</text>
         {points.map((p, i) => (
           <rect key={p.week} className="hit" x={x(p.week) - (W - L - R) / (points.length - 1) / 2} width={(W - L - R) / (points.length - 1)} y={T} height={H - T - B}
             onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} />

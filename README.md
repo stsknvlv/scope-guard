@@ -53,21 +53,22 @@ Requests DB        ◄──sync────  verdicts, clauses, estimates, rati
 
 ### How good the verdicts are
 
-Each of the 27 demo requests has a hand label. Both classifiers agree with it on **24 of 27** requests, but they miss different ones:
+Each of the 49 demo requests has a hand label, written before the classifiers were run and never changed afterwards. The keyword heuristic agrees with it on **46 of 49** requests and Gemini on **44 of 49**:
 
-- **Gemini** is stricter than the labels. It calls family accounts and bulk messaging "out" (new capabilities), and PDF receipts "unclear" (the SOW promises an emailed receipt, not a PDF). All three are defensible readings.
-- **The keyword heuristic** cannot tell a new feature from an extension. It marks the waitlist and the no-show report "unclear" instead of "out". It marks loyalty points "in scope" because the request contains the word "book".
+- **Gemini** is stricter than the labels on the grey areas. It reads the waitlist and the no-show report as new capabilities ("out" instead of "unclear"), and the PMS sync request as "unclear" instead of "out". It calls Apple Pay and the cookie banner "in scope" (Stripe Checkout supports Apple Pay; a consent banner is part of the analytics set-up). Each is a defensible reading.
+- **The keyword heuristic** misses where the wording has no keyword: the brand-colour request (none of its words appears in the design clause), and two borderline asks (cookie banner, account deletion) that it files under analytics and accounts.
 
-That is why the demo shows Gemini's verdicts and keeps the heuristic as a fallback. In both cases the verdict is a first pass for the project manager, not a contract ruling.
+The heuristic scores slightly higher here because I wrote its keywords while building this log, so treat that number with care. Gemini only saw the SOW text. In both cases the verdict is a first pass for the project manager, not a contract ruling.
+
+The demo shows Gemini's verdicts and keeps the heuristic as the offline fallback.
 
 ## Demo data
 
-`lib/demo.ts` holds a fictional 12-week fixed-price project: Lantern Digital builds a patient portal for Harborview Dental Group (1,080 hours at $110/h). It has a 19-clause SOW and 27 requests from four people on the client side. The log mixes the usual kinds of scope creep:
+`lib/demo.ts` holds a fictional 12-week fixed-price project, captured as a snapshot at the end of week 9: Lantern Digital builds a patient portal for Harborview Dental Group (1,080 hours at $110/h). It has a 19-clause SOW and 49 requests from four people on the client side. Like a real Notion request log, most of it is routine: 35 requests are plain in-scope work (bugs, copy changes, configuration), 5 are unclear and 8 are out of scope. Together, the out-of-scope items add up to 128 hours, about 12% of the budget. The creep follows the usual patterns:
 
-- Excluded channels: SMS reminders, push notifications, a native iPhone app.
-- "Small" extensions of agreed features: photo attachments, Apple Pay, family accounts.
+- Excluded channels and content: SMS reminders, Spanish, insurance checks, blog articles.
+- "Small" extensions of agreed features: photo attachments, family accounts, bulk messages.
 - Broken limits: a fourth clinic, two-way PMS sync, a third design round.
-- New capabilities nobody priced: insurance checks, video consultations, a loyalty programme.
 - Work started without a change request: the SMS reminders, the account migration, the extra design round.
 
 All names and organisations are invented.

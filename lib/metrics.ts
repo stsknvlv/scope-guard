@@ -28,8 +28,14 @@ export function rows(project: Project, analysis: Analysis): Row[] {
     .sort((x, y) => x.date.localeCompare(y.date));
 }
 
-export function weeks(project: Project) {
+/** Project length in weeks. */
+export function totalWeeks(project: Project) {
   return Math.ceil((Date.parse(`${project.end}T00:00:00Z`) - Date.parse(`${project.start}T00:00:00Z`)) / (7 * 864e5));
+}
+
+/** Weeks elapsed at the snapshot date. */
+export function weeks(project: Project) {
+  return Math.ceil((Date.parse(`${project.asOf}T00:00:00Z`) - Date.parse(`${project.start}T00:00:00Z`)) / (7 * 864e5));
 }
 
 const sum = (xs: Row[]) => xs.reduce((s, r) => s + r.a.hours, 0);
