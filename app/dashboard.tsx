@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Check, Code2, Copy, Hammer, Inbox, ScrollText, Search, ShieldAlert, ShieldCheck, Sparkles, TriangleAlert, CircleHelp } from "lucide-react";
+import { Check, Code2, LayoutDashboard, TrendingUp, ListChecks, FileText, Info, Copy, Hammer, Inbox, ScrollText, Search, ShieldAlert, ShieldCheck, Sparkles, TriangleAlert, CircleHelp } from "lucide-react";
+import { Shell, type NavItem } from "./shell";
 import { changeRequestMarkdown, heuristicAssess, matchClauses } from "../lib/classify";
 import { byRequester, clausePressure, cumulative, fmtH, fmtUsd, rows, summary, totalWeeks, weeks, type Row } from "../lib/metrics";
 import { VERDICT_LABEL, type Analysis, type Assessment, type Clause, type Project, type Verdict } from "../lib/types";
@@ -30,6 +31,14 @@ function Status({ s }: { s: Row["status"] }) {
   return <span className={`status ${cls}`}>{s}</span>;
 }
 
+const NAV: NavItem[] = [
+  { id: "overview", label: "Overview", icon: <LayoutDashboard size={17} /> },
+  { id: "creep", label: "Creep over time", icon: <TrendingUp size={17} /> },
+  { id: "log", label: "Request log", icon: <ScrollText size={17} /> },
+  { id: "register", label: "Scope register", icon: <ListChecks size={17} /> },
+  { id: "method", label: "How it works", icon: <Info size={17} /> },
+];
+
 function View({ project, analysis, switcher }: { project: Project; analysis: Analysis; switcher: ReactNode }) {
   const all = useMemo(() => rows(project, analysis), [project, analysis]);
   const s = useMemo(() => summary(project, all), [project, all]);
@@ -57,20 +66,15 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
   const aiLabel = analysis.source === "gemini" ? `Gemini (${analysis.model})` : "keyword heuristic";
 
   return (
-    <div className="page">
-      <header className="top">
-        <div className="brand">
-          <span className="logo" aria-hidden><ShieldAlert size={20} /></span>
-          <div>
-            Scope Guard
-            <small>scope creep watch for client projects</small>
-          </div>
-        </div>
-        <div className="topMeta">
-          {switcher}
-          {REPO_URL && <a className="ghost" href={REPO_URL} target="_blank" rel="noreferrer"><Code2 size={15} /> Source</a>}
-        </div>
-      </header>
+    <Shell
+      current="scope-guard"
+      icon={<ShieldAlert size={20} />}
+      name="Scope Guard"
+      tagline="scope creep watch"
+      context={{ letter: project.client[0], title: project.client, sub: `Requests from ${project.source === "clickup" ? "ClickUp" : "Notion"}` }}
+      nav={NAV}
+      right={<>{switcher}{REPO_URL && <a className="ghost" href={REPO_URL} target="_blank" rel="noreferrer"><Code2 size={15} /> Source</a>}</>}
+    >
 
       <main className="content">
         <section className="card brief" aria-label="In plain words">
@@ -79,7 +83,7 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
           <div><span>What you get</span><p>A list of the extra requests with their cost, and a ready draft message asking the client to approve and pay.</p></div>
         </section>
 
-        <section className="hero">
+        <section className="hero" id="overview">
           <div>
             <p className="eyebrow">{project.client} · {project.name} · fixed price {project.budgetHours}h · week {weeks(project)} of {totalWeeks(project)}</p>
             <h1>The client has asked for <em>{fmtH(s.outHours)}</em> of work the price does not cover.</h1>
@@ -115,7 +119,7 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
           </div>
         </section>
 
-        <section className="split">
+        <section className="split" id="creep">
           <div className="card panel">
             <div className="panelHead">
               <div>
@@ -136,7 +140,7 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
           </div>
         </section>
 
-        <section className="split wide">
+        <section className="split wide" id="log">
           <div className="card panel">
             <div className="panelHead">
               <div>
@@ -182,7 +186,7 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
           <Detail r={sel} clauseById={clauseById} project={project} aiLabel={aiLabel} />
         </section>
 
-        <section className="split even">
+        <section className="split even" id="register">
           <div className="card panel">
             <div className="panelHead">
               <div>
@@ -195,7 +199,7 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
           <Checker project={project} />
         </section>
 
-        <section className="card panel method">
+        <section className="card panel method" id="method">
           <div>
             <h3><Sparkles size={15} /> How the verdicts are made</h3>
             <p>
@@ -223,7 +227,7 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
           {project.vendor}, {project.client} and every request are fictional. Verdicts: {aiLabel}, generated {analysis.generatedAt}.
         </p>
       </main>
-    </div>
+    </Shell>
   );
 }
 
