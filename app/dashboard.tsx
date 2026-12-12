@@ -73,6 +73,12 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
       </header>
 
       <main className="content">
+        <section className="card brief" aria-label="In plain words">
+          <div><span>What it is</span><p>It checks every request a client sends against the signed contract, and says which ones are extra work.</p></div>
+          <div><span>Why use it</span><p>Clients keep asking for "small" extras. The team does them for free and the project quietly goes over budget.</p></div>
+          <div><span>What you get</span><p>A list of the extra requests with their cost, and a ready draft message asking the client to approve and pay.</p></div>
+        </section>
+
         <section className="hero">
           <div>
             <p className="eyebrow">{project.client} · {project.name} · fixed price {project.budgetHours}h · week {weeks(project)} of {totalWeeks(project)}</p>

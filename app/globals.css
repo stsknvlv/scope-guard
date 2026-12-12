@@ -247,3 +247,15 @@ h3 { font-size: 14.5px; }
   .table .hideSm { display: none; }
   .stat > strong { font-size: 24px; }
 }
+
+/* ---------- plain-language brief ---------- */
+.brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.brief > div { padding: 16px 20px; border-right: 1px solid var(--line); }
+.brief > div:last-child { border-right: 0; }
+.brief span { display: block; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 650; margin-bottom: 4px; }
+.brief p { font-size: 14.5px; color: var(--ink); }
+@media (max-width: 760px) {
+  .brief { grid-template-columns: 1fr; }
+  .brief > div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .brief > div:last-child { border-bottom: 0; }
+}
