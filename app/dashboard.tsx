@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check, Code2, Copy, Hammer, Inbox, ScrollText, Search, ShieldAlert, ShieldCheck, Sparkles, TriangleAlert, CircleHelp } from "lucide-react";
 import { changeRequestMarkdown, heuristicAssess, matchClauses } from "../lib/classify";
 import { byRequester, clausePressure, cumulative, fmtH, fmtUsd, rows, summary, totalWeeks, weeks, type Row } from "../lib/metrics";
@@ -30,7 +30,7 @@ function Status({ s }: { s: Row["status"] }) {
   return <span className={`status ${cls}`}>{s}</span>;
 }
 
-export default function Dashboard({ project, analysis }: { project: Project; analysis: Analysis }) {
+function View({ project, analysis, switcher }: { project: Project; analysis: Analysis; switcher: ReactNode }) {
   const all = useMemo(() => rows(project, analysis), [project, analysis]);
   const s = useMemo(() => summary(project, all), [project, all]);
   const clauseById = useMemo(() => new Map(project.clauses.map((c) => [c.id, c])), [project]);
@@ -63,11 +63,11 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
           <span className="logo" aria-hidden><ShieldAlert size={20} /></span>
           <div>
             Scope Guard
-            <small>scope creep watch for Notion projects</small>
+            <small>scope creep watch for client projects</small>
           </div>
         </div>
         <div className="topMeta">
-          <span className="chip">{project.source === "notion" ? "Live Notion snapshot" : "Demo data"}</span>
+          {switcher}
           {REPO_URL && <a className="ghost" href={REPO_URL} target="_blank" rel="noreferrer"><Code2 size={15} /> Source</a>}
         </div>
       </header>
@@ -84,7 +84,7 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
             <p className="eyebrow">{project.client} · {project.name} · fixed price {project.budgetHours}h · week {weeks(project)} of {totalWeeks(project)}</p>
             <h1>The client has asked for <em>{fmtH(s.outHours)}</em> of work the price does not cover.</h1>
             <p className="lede">
-              {s.count.out} of {s.count.total} requests in the Notion log fall outside the signed SOW (statement of work, the contract that lists what was agreed): <strong>{fmtUsd(s.outCost)}</strong> at ${project.rate}/h,{" "}
+              {s.count.out} of {s.count.total} requests in the {project.source === "clickup" ? "ClickUp" : "Notion"} log fall outside the signed SOW (statement of work, the contract that lists what was agreed): <strong>{fmtUsd(s.outCost)}</strong> at ${project.rate}/h,{" "}
               <strong>{pct(s.budgetShare)}</strong> of the budget and about <strong>{s.scheduleDays} working days</strong>.{" "}
               {s.leakedCount > 0 && <><strong>{fmtH(s.leakedHours)}</strong> of out-of-scope or unconfirmed work is already in progress or done without the client's approval of extra pay (a "change request").</>}
             </p>
@@ -141,7 +141,7 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
             <div className="panelHead">
               <div>
                 <h2><ScrollText size={18} /> Request log</h2>
-                <p>Every task and client request from the Notion database, checked against the SOW. Showing the out-of-scope ones first; use the tabs to see the rest. Click a row for the reasoning.</p>
+                <p>Every task and client request from the request log, checked against the SOW. Showing the out-of-scope ones first; use the tabs to see the rest. Click a row for the reasoning.</p>
               </div>
             </div>
             <div className="chips" role="tablist">
@@ -486,5 +486,67 @@ function Checker({ project }: { project: Project }) {
         </div>
       )}
     </div>
+  );
+}
+
+// ---------- source picker: the demo can show the request log as it looks in different tools ----------
+
+export interface Source { id: string; label: string; note: string; project: Project }
+
+export default function Dashboard({ sources, analysis }: { sources: Source[]; analysis: Analysis }) {
+  const [id, setId] = useState(sources[0].id);
+  const [asking, setAsking] = useState(false);
+
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("source");
+    if (fromUrl && sources.some((s) => s.id === fromUrl)) setId(fromUrl);
+    else if (sources.length > 1 && !sessionStorage.getItem("scope-guard-source-seen")) setAsking(true);
+  }, [sources]);
+
+  const choose = (next: string) => {
+    setId(next);
+    setAsking(false);
+    sessionStorage.setItem("scope-guard-source-seen", "1");
+    const url = new URL(window.location.href);
+    url.searchParams.set("source", next);
+    window.history.replaceState(null, "", url);
+  };
+
+  const current = sources.find((s) => s.id === id) ?? sources[0];
+  const switcher =
+    sources.length > 1 ? (
+      <label className="chip picker">
+        Requests from
+        <select value={current.id} onChange={(e) => choose(e.target.value)} aria-label="Tool the requests come from">
+          {sources.map((s) => (
+            <option key={s.id} value={s.id}>{s.label}</option>
+          ))}
+        </select>
+      </label>
+    ) : (
+      <span className="chip">Demo data</span>
+    );
+
+  return (
+    <>
+      <View key={current.id} project={current.project} analysis={analysis} switcher={switcher} />
+      {asking && (
+        <div className="modalBack" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+          <div className="modal card">
+            <h2 id="pickTitle">Where does your team keep its requests?</h2>
+            <p>Pick a tool and the demo loads a ready-made fake project from it. Nothing is typed in or sent anywhere, and no real data is shown.</p>
+            <div className="pickList">
+              {sources.map((s) => (
+                <button key={s.id} onClick={() => choose(s.id)}>
+                  <strong>{s.label}</strong>
+                  <small>{s.note}</small>
+                </button>
+              ))}
+            </div>
+            <button className="skip" onClick={() => choose(current.id)}>Skip, show the default</button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

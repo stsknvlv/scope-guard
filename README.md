@@ -62,6 +62,15 @@ The heuristic scores slightly higher here because I wrote its keywords while bui
 
 The demo shows Gemini's verdicts and keeps the heuristic as the offline fallback.
 
+## Choose your tool
+
+When the page opens it asks where the team keeps its requests, and a switcher in the header changes it later (`?source=clickup` or `?source=notion` opens a link pre-selected).
+
+- **ClickUp** is real: `npm run clickup:seed` creates a "Scope Guard Demo" space with one task per request, and `npm run clickup:import` reads it back into `data/project.clickup.json`. The round trip is lossless (all 49 requests match the original data). The free ClickUp plan only has "to do" and "complete", so "in progress" and "declined" are kept as tags.
+- **Notion** is a sample: the data has Notion's layout and the importer scripts are included, but this demo is not connected to a live Notion workspace.
+
+The SOW clauses are shared by both sources, and verdicts are keyed by request id, so they are identical in both. Only the request log changes with the tool.
+
 ## Demo data
 
 `lib/demo.ts` holds a fictional 12-week fixed-price project, captured as a snapshot at the end of week 9: Lantern Digital builds a patient portal for Harborview Dental Group (1,080 hours at $110/h). It has a 19-clause SOW and 49 requests from four people on the client side. Like a real Notion request log, most of it is routine: 35 requests are plain in-scope work (bugs, copy changes, configuration), 5 are unclear and 8 are out of scope. Together, the out-of-scope items add up to 128 hours, about 12% of the budget. The creep follows the usual patterns:

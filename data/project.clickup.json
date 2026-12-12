@@ -1,0 +1,894 @@
+{
+  "source": "clickup",
+  "name": "Patient portal",
+  "client": "Harborview Dental Group",
+  "vendor": "Lantern Digital",
+  "start": "2026-09-07",
+  "end": "2026-11-27",
+  "asOf": "2026-11-06",
+  "rate": 110,
+  "budgetHours": 1080,
+  "dailyCapacity": 18,
+  "clauses": [
+    {
+      "id": "2.1",
+      "kind": "deliverable",
+      "title": "Patient accounts",
+      "text": "Patients can sign up with email, log in, reset a forgotten password and edit their contact details.",
+      "keywords": [
+        "sign up",
+        "signup",
+        "log in",
+        "login",
+        "password",
+        "profile",
+        "account",
+        "contact details"
+      ],
+      "beyond": [
+        "family",
+        "children",
+        "dependants",
+        "dependents",
+        "social login",
+        "google login"
+      ]
+    },
+    {
+      "id": "2.2",
+      "kind": "deliverable",
+      "title": "Online booking",
+      "text": "Patients can see free slots and book, reschedule or cancel appointments at the group's three clinic locations. Each booking sends an email confirmation.",
+      "keywords": [
+        "book",
+        "booking",
+        "appointment",
+        "reschedule",
+        "cancel",
+        "slot",
+        "location",
+        "calendar"
+      ],
+      "beyond": [
+        "waitlist",
+        "wait list",
+        "recurring",
+        "family",
+        "children",
+        "group booking"
+      ],
+      "breaks": [
+        "fourth",
+        "new location",
+        "new clinic"
+      ]
+    },
+    {
+      "id": "2.3",
+      "kind": "deliverable",
+      "title": "Email reminders",
+      "text": "An email reminder goes out before each appointment. The lead time is configurable.",
+      "keywords": [
+        "reminder",
+        "remind"
+      ]
+    },
+    {
+      "id": "2.4",
+      "kind": "deliverable",
+      "title": "Treatment history",
+      "text": "Patients can view, read-only, their past treatments and invoices as recorded in the practice management system (PMS).",
+      "keywords": [
+        "treatment",
+        "history",
+        "invoice",
+        "records",
+        "visits"
+      ],
+      "beyond": [
+        "upload",
+        "edit",
+        "x-ray",
+        "xray",
+        "scan"
+      ]
+    },
+    {
+      "id": "2.5",
+      "kind": "deliverable",
+      "title": "Card payments",
+      "text": "Patients can pay open invoices by card through Stripe Checkout and receive an emailed receipt.",
+      "keywords": [
+        "pay",
+        "payment",
+        "stripe",
+        "card",
+        "receipt",
+        "checkout"
+      ],
+      "beyond": [
+        "apple pay",
+        "google pay",
+        "installment",
+        "instalment",
+        "paypal",
+        "subscription"
+      ]
+    },
+    {
+      "id": "2.6",
+      "kind": "deliverable",
+      "title": "Secure messages",
+      "text": "Patients and front-desk staff can exchange text messages inside the portal, one conversation per patient.",
+      "keywords": [
+        "message",
+        "messages",
+        "messaging",
+        "inbox",
+        "front desk",
+        "conversation"
+      ],
+      "beyond": [
+        "attachment",
+        "attach",
+        "photo",
+        "upload",
+        "bulk",
+        "broadcast",
+        "all patients"
+      ]
+    },
+    {
+      "id": "2.7",
+      "kind": "deliverable",
+      "title": "Staff admin",
+      "text": "Staff can manage opening hours, time off and slot templates per location, and see the list of upcoming bookings.",
+      "keywords": [
+        "admin",
+        "staff",
+        "practice manager",
+        "opening hours",
+        "holiday",
+        "holidays",
+        "time off",
+        "block",
+        "upcoming bookings"
+      ],
+      "beyond": [
+        "report",
+        "reports",
+        "export",
+        "analytics dashboard",
+        "no-show"
+      ]
+    },
+    {
+      "id": "2.8",
+      "kind": "deliverable",
+      "title": "PMS integration",
+      "text": "One-way sync of appointments from the portal into the clinic's practice management system through its REST API.",
+      "keywords": [
+        "pms",
+        "sync",
+        "practice management",
+        "integration"
+      ],
+      "breaks": [
+        "two-way",
+        "two way",
+        "back from",
+        "from the pms",
+        "bidirectional",
+        "both ways"
+      ]
+    },
+    {
+      "id": "2.9",
+      "kind": "deliverable",
+      "title": "Responsive web",
+      "text": "The portal works in current desktop and mobile browsers (last two versions of Chrome, Safari, Edge and Firefox).",
+      "keywords": [
+        "layout",
+        "mobile browser",
+        "small screen",
+        "small phones",
+        "responsive",
+        "safari",
+        "chrome",
+        "breaks on"
+      ]
+    },
+    {
+      "id": "2.10",
+      "kind": "deliverable",
+      "title": "Accessibility",
+      "text": "Patient-facing pages meet WCAG 2.1 AA.",
+      "keywords": [
+        "accessibility",
+        "wcag",
+        "screen reader",
+        "contrast",
+        "keyboard"
+      ]
+    },
+    {
+      "id": "2.11",
+      "kind": "deliverable",
+      "title": "Usage analytics",
+      "text": "Google Analytics 4 with page views and a booking funnel (start, slot chosen, confirmed).",
+      "keywords": [
+        "analytics",
+        "ga4",
+        "google analytics",
+        "funnel",
+        "tracking"
+      ]
+    },
+    {
+      "id": "3.1",
+      "kind": "limit",
+      "title": "Design revisions",
+      "extraHours": 16,
+      "text": "Visual design includes up to two rounds of revisions per page template.",
+      "keywords": [
+        "design",
+        "redesign",
+        "revision",
+        "round",
+        "homepage look"
+      ],
+      "breaks": [
+        "third round",
+        "another round",
+        "one more round",
+        "round 3"
+      ]
+    },
+    {
+      "id": "4.1",
+      "kind": "exclusion",
+      "title": "Native mobile apps",
+      "extraHours": 320,
+      "text": "Native iOS and Android apps and app store publishing.",
+      "keywords": [
+        "native app",
+        "iphone app",
+        "ios app",
+        "android app",
+        "app store",
+        "play store",
+        "mobile app"
+      ]
+    },
+    {
+      "id": "4.2",
+      "kind": "exclusion",
+      "title": "SMS and push",
+      "extraHours": 28,
+      "text": "SMS, WhatsApp and push notifications.",
+      "keywords": [
+        "sms",
+        "text message",
+        "whatsapp",
+        "push notification",
+        "push notifications"
+      ]
+    },
+    {
+      "id": "4.3",
+      "kind": "exclusion",
+      "title": "Localisation",
+      "extraHours": 90,
+      "text": "Languages other than English.",
+      "keywords": [
+        "spanish",
+        "translation",
+        "translate",
+        "language",
+        "languages",
+        "localisation",
+        "localization",
+        "bilingual"
+      ]
+    },
+    {
+      "id": "4.4",
+      "kind": "exclusion",
+      "title": "Insurance",
+      "extraHours": 64,
+      "text": "Insurance eligibility checks and claims.",
+      "keywords": [
+        "insurance",
+        "eligibility",
+        "claim",
+        "claims",
+        "insurer"
+      ]
+    },
+    {
+      "id": "4.5",
+      "kind": "exclusion",
+      "title": "Data migration",
+      "extraHours": 40,
+      "text": "Migrating accounts or data from the previous patient portal.",
+      "keywords": [
+        "migrate",
+        "migration",
+        "old portal",
+        "import accounts",
+        "existing accounts",
+        "previous portal"
+      ]
+    },
+    {
+      "id": "4.6",
+      "kind": "exclusion",
+      "title": "Content and marketing",
+      "extraHours": 24,
+      "text": "Copywriting, blog content, photography and SEO work.",
+      "keywords": [
+        "blog",
+        "copywriting",
+        "articles",
+        "seo",
+        "photography",
+        "marketing"
+      ]
+    },
+    {
+      "id": "4.7",
+      "kind": "exclusion",
+      "title": "Telehealth",
+      "extraHours": 120,
+      "text": "Video or audio consultations.",
+      "keywords": [
+        "video consultation",
+        "video consultations",
+        "video call",
+        "telehealth",
+        "teledentistry"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "REQ-001",
+      "title": "Password reset by email",
+      "body": "Patients forget passwords all the time. Please make sure they can reset it themselves by email.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Meeting",
+      "date": "2026-09-08",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnc5"
+    },
+    {
+      "id": "REQ-002",
+      "title": "Show all three locations in booking",
+      "body": "Booking should let patients pick any of our three locations and see the free slots there.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-09-08",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnc6"
+    },
+    {
+      "id": "REQ-003",
+      "title": "Clinic address in the confirmation email",
+      "body": "The booking confirmation email should include the clinic address and a map link.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-09-09",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnc7"
+    },
+    {
+      "id": "REQ-004",
+      "title": "Use our brand colours in the header",
+      "body": "Please use our teal and navy in the portal header and buttons instead of the default blue.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Meeting",
+      "date": "2026-09-10",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnc8"
+    },
+    {
+      "id": "REQ-005",
+      "title": "Phone number field in the profile",
+      "body": "Add a mobile phone number field to the patient profile so the front desk can call if needed.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-11",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnc9"
+    },
+    {
+      "id": "REQ-006",
+      "title": "Appointment reminders by SMS too",
+      "body": "Half our patients never read email. Can reminders also go out as an SMS the day before?",
+      "from": "Dr. Lena Ortiz (owner)",
+      "channel": "Call",
+      "date": "2026-09-14",
+      "status": "In progress",
+      "expected": "out",
+      "url": "https://app.clickup.com/t/1amuyh3vnca"
+    },
+    {
+      "id": "REQ-007",
+      "title": "Reminder 48 hours ahead instead of 24",
+      "body": "We would like the reminder to go out two days before the appointment, not one.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-15",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncb"
+    },
+    {
+      "id": "REQ-008",
+      "title": "Larger logo on the login page",
+      "body": "The logo on the login page looks small on desktop. Can we make it bigger?",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Slack",
+      "date": "2026-09-16",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncc"
+    },
+    {
+      "id": "REQ-009",
+      "title": "Show dentist name in treatment history",
+      "body": "In the treatment history, show which dentist did each treatment and the date.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-09-17",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncd"
+    },
+    {
+      "id": "REQ-010",
+      "title": "Ask for confirmation before cancelling",
+      "body": "When a patient taps cancel on an appointment, ask them to confirm first. Two people cancelled by accident this week.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-18",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnce"
+    },
+    {
+      "id": "REQ-011",
+      "title": "Spanish version of the portal",
+      "body": "About a third of our patients prefer Spanish. We need the whole portal in Spanish as well.",
+      "from": "Dr. Lena Ortiz (owner)",
+      "channel": "Meeting",
+      "date": "2026-09-21",
+      "status": "New",
+      "expected": "out",
+      "url": "https://app.clickup.com/t/1amuyh3vncf"
+    },
+    {
+      "id": "REQ-012",
+      "title": "Invoices sorted newest first",
+      "body": "The invoice list in the patient area should show the newest invoice first.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-09-22",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncg"
+    },
+    {
+      "id": "REQ-013",
+      "title": "20-minute slots for hygiene visits",
+      "body": "Hygiene visits are 20 minutes, not 30. Staff need a slot template for that at each location.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Call",
+      "date": "2026-09-23",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnch"
+    },
+    {
+      "id": "REQ-014",
+      "title": "Clinic name in reminder subject lines",
+      "body": "Reminder emails should have the clinic name in the subject so patients know which location it is.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Email",
+      "date": "2026-09-24",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncj"
+    },
+    {
+      "id": "REQ-015",
+      "title": "Relax the password rules",
+      "body": "Patients complain the password rules are too strict. Eight characters is enough for us.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-25",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnck"
+    },
+    {
+      "id": "REQ-016",
+      "title": "Patients attach photos to messages",
+      "body": "Patients want to attach a photo of the problem tooth when they message the front desk.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-28",
+      "status": "In progress",
+      "expected": "unclear",
+      "url": "https://app.clickup.com/t/1amuyh3vncm"
+    },
+    {
+      "id": "REQ-017",
+      "title": "Unread badge on messages",
+      "body": "Show a badge with the number of unread messages in the portal menu.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-29",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncn"
+    },
+    {
+      "id": "REQ-018",
+      "title": "Apple Pay at checkout",
+      "body": "Can patients pay invoices with Apple Pay? Most of them are on iPhones.",
+      "from": "Dr. Lena Ortiz (owner)",
+      "channel": "Email",
+      "date": "2026-09-30",
+      "status": "Done",
+      "expected": "unclear",
+      "url": "https://app.clickup.com/t/1amuyh3vncp"
+    },
+    {
+      "id": "REQ-019",
+      "title": "Check insurance eligibility before booking",
+      "body": "Before a patient books, check with their insurer whether the treatment is covered.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Meeting",
+      "date": "2026-10-01",
+      "status": "New",
+      "expected": "out",
+      "url": "https://app.clickup.com/t/1amuyh3vncq"
+    },
+    {
+      "id": "REQ-020",
+      "title": "Booking page is slow on mobile data",
+      "body": "On 4G the booking page takes about eight seconds to show the free slots. Can you look at it?",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-02",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncr"
+    },
+    {
+      "id": "REQ-021",
+      "title": "Fourth location opening in January",
+      "body": "We open a fourth clinic in January. It needs to be bookable from day one.",
+      "from": "Dr. Lena Ortiz (owner)",
+      "channel": "Call",
+      "date": "2026-10-05",
+      "status": "New",
+      "expected": "out",
+      "url": "https://app.clickup.com/t/1amuyh3vnct"
+    },
+    {
+      "id": "REQ-022",
+      "title": "Block staff holidays in admin",
+      "body": "Staff need to block their holidays and time off in the admin so nobody books them.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "date": "2026-10-06",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncu"
+    },
+    {
+      "id": "REQ-023",
+      "title": "Filter upcoming bookings by location",
+      "body": "In the staff admin, let us filter the list of upcoming bookings by location.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-06",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncv"
+    },
+    {
+      "id": "REQ-024",
+      "title": "Amex cards are declined at checkout",
+      "body": "A patient with an Amex card could not pay an invoice. Visa and Mastercard work.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-07",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncw"
+    },
+    {
+      "id": "REQ-025",
+      "title": "Invoice number on the receipt",
+      "body": "The emailed receipt should show the invoice number so our bookkeeper can match it.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-08",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncx"
+    },
+    {
+      "id": "REQ-026",
+      "title": "Help text for the email field on sign-up",
+      "body": "Patients type their name into the email field. Add a short hint under it.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-09",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vncy"
+    },
+    {
+      "id": "REQ-027",
+      "title": "Sync cancellations back from the PMS",
+      "body": "When we cancel in the PMS, it should also disappear from the portal, so the sync must go both ways.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-12",
+      "status": "New",
+      "expected": "out",
+      "url": "https://app.clickup.com/t/1amuyh3vncz"
+    },
+    {
+      "id": "REQ-028",
+      "title": "Third round of homepage design changes",
+      "body": "We showed the homepage to the board and they want another round of changes to the look.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Meeting",
+      "date": "2026-10-13",
+      "status": "Done",
+      "expected": "out",
+      "url": "https://app.clickup.com/t/1amuyh3vnd0"
+    },
+    {
+      "id": "REQ-029",
+      "title": "Highlight today in the booking calendar",
+      "body": "Highlight today's date in the booking calendar so patients do not miss it.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-14",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnd1"
+    },
+    {
+      "id": "REQ-030",
+      "title": "Contrast fixes after accessibility audit",
+      "body": "Our audit found low contrast on buttons and missing labels for screen readers. Please fix.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-15",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnd2"
+    },
+    {
+      "id": "REQ-031",
+      "title": "Cookie consent banner for analytics",
+      "body": "Our lawyer wants a cookie consent banner before Google Analytics starts tracking visitors.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Email",
+      "date": "2026-10-16",
+      "status": "In progress",
+      "expected": "unclear",
+      "url": "https://app.clickup.com/t/1amuyh3vnd3"
+    },
+    {
+      "id": "REQ-032",
+      "title": "Family accounts",
+      "body": "Parents should book for their children from one account instead of creating one per child.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Call",
+      "date": "2026-10-19",
+      "status": "In progress",
+      "expected": "unclear",
+      "url": "https://app.clickup.com/t/1amuyh3vnd4"
+    },
+    {
+      "id": "REQ-033",
+      "title": "Friendlier wording in the reminder email",
+      "body": "Please soften the wording of the reminder email. Our patients find it too formal.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-20",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnd5"
+    },
+    {
+      "id": "REQ-034",
+      "title": "Blog articles on dental hygiene",
+      "body": "Could your team write four blog articles a month for SEO?",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Email",
+      "date": "2026-10-21",
+      "status": "Declined",
+      "expected": "out",
+      "url": "https://app.clickup.com/t/1amuyh3vnd6"
+    },
+    {
+      "id": "REQ-035",
+      "title": "Half-day time off in the admin",
+      "body": "Staff sometimes take only the morning off. Let them block half a day.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "date": "2026-10-22",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnd7"
+    },
+    {
+      "id": "REQ-036",
+      "title": "Import 4,000 accounts from the old portal",
+      "body": "We want all existing accounts from the previous portal moved over so nobody has to sign up again.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Call",
+      "date": "2026-10-23",
+      "status": "In progress",
+      "expected": "out",
+      "url": "https://app.clickup.com/t/1amuyh3vnd8"
+    },
+    {
+      "id": "REQ-037",
+      "title": "Next appointment on the home screen",
+      "body": "After login, show the patient's next appointment at the top of the home screen.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-23",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnd9"
+    },
+    {
+      "id": "REQ-038",
+      "title": "Waitlist for earlier slots",
+      "body": "If a slot frees up, notify patients on a waitlist so they can grab the earlier time.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-26",
+      "status": "New",
+      "expected": "unclear",
+      "url": "https://app.clickup.com/t/1amuyh3vnda"
+    },
+    {
+      "id": "REQ-039",
+      "title": "PDF receipts after card payment",
+      "body": "After paying by card, the patient should get the receipt by email as a PDF.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-27",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vndb"
+    },
+    {
+      "id": "REQ-040",
+      "title": "Booking funnel in Google Analytics",
+      "body": "Make sure we can see in Google Analytics where people drop out of booking.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Email",
+      "date": "2026-10-28",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vndc"
+    },
+    {
+      "id": "REQ-041",
+      "title": "Keep the same dentist when rescheduling",
+      "body": "When a patient reschedules, the same dentist should be preselected.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-29",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vndd"
+    },
+    {
+      "id": "REQ-042",
+      "title": "Typo in the treatment history title",
+      "body": "The treatment history page title says 'Treatements'. Please fix.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "date": "2026-10-30",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vnde"
+    },
+    {
+      "id": "REQ-043",
+      "title": "Monthly no-show report",
+      "body": "The practice manager needs a monthly report of no-shows per location, exportable to Excel.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Meeting",
+      "date": "2026-11-02",
+      "status": "New",
+      "expected": "unclear",
+      "url": "https://app.clickup.com/t/1amuyh3vndf"
+    },
+    {
+      "id": "REQ-044",
+      "title": "Message all patients about a closure",
+      "body": "Front desk needs to message all patients at once when a clinic closes for the day.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-11-03",
+      "status": "New",
+      "expected": "unclear",
+      "url": "https://app.clickup.com/t/1amuyh3vndg"
+    },
+    {
+      "id": "REQ-045",
+      "title": "Booking page breaks on small phones",
+      "body": "On small Android phones the booking page layout breaks and the confirm button is hidden.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-11-03",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vndh"
+    },
+    {
+      "id": "REQ-046",
+      "title": "Screen reader skips booking errors",
+      "body": "A patient using a screen reader says the form errors on the booking page are not announced.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-11-04",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vndj"
+    },
+    {
+      "id": "REQ-047",
+      "title": "Open next month's slots from a template",
+      "body": "Staff want to open all slots for next month from a slot template in one go.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "date": "2026-11-05",
+      "status": "In progress",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vndk"
+    },
+    {
+      "id": "REQ-048",
+      "title": "Patient asks to delete their account",
+      "body": "A patient wrote that they want their account and data deleted. Can they do it themselves?",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Email",
+      "date": "2026-11-05",
+      "status": "New",
+      "expected": "unclear",
+      "url": "https://app.clickup.com/t/1amuyh3vndm"
+    },
+    {
+      "id": "REQ-049",
+      "title": "Receipts land in spam",
+      "body": "Several patients say the emailed receipts end up in their spam folder.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-11-06",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.clickup.com/t/1amuyh3vndn"
+    }
+  ]
+}

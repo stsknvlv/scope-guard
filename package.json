@@ -14,7 +14,9 @@
     "classify": "tsx scripts/classify.ts",
     "notion:seed": "tsx scripts/notion-seed.ts",
     "notion:import": "tsx scripts/notion-import.ts",
-    "notion:sync": "tsx scripts/notion-sync.ts"
+    "notion:sync": "tsx scripts/notion-sync.ts",
+    "clickup:seed": "tsx scripts/clickup-seed.ts",
+    "clickup:import": "tsx scripts/clickup-import.ts"
   },
   "dependencies": {
     "lucide-react": "^1.89.0",

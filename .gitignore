@@ -11,3 +11,4 @@ next-env.d.ts
 data/project.notion.json
 
 .vercel
+.clickup-seed-state.json

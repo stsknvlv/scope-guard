@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import type { Analysis, Project } from "../lib/types";
-import Dashboard from "./dashboard";
+import Dashboard, { type Source } from "./dashboard";
 
 // Everything is static: the project and the verdicts are committed JSON files,
 // read at build time, so visitors trigger no Notion or AI calls.
@@ -13,5 +13,21 @@ function load() {
 
 export default function Page() {
   const { project, analysis } = load();
-  return <Dashboard project={project} analysis={analysis} />;
+  const sources: Source[] = [];
+  // The same fake project, kept in each tool. Verdicts are keyed by request id, so they are shared.
+  if (existsSync("data/project.clickup.json")) {
+    sources.push({
+      id: "clickup",
+      label: "ClickUp",
+      note: "A real demo space in ClickUp, read back through the ClickUp API.",
+      project: JSON.parse(readFileSync("data/project.clickup.json", "utf8")) as Project,
+    });
+  }
+  sources.push({
+    id: "notion",
+    label: "Notion (sample)",
+    note: "Sample data laid out like a Notion database. The Notion importer is included but not connected to a live workspace.",
+    project,
+  });
+  return <Dashboard sources={sources} analysis={analysis} />;
 }
