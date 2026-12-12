@@ -35,7 +35,7 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
   const s = useMemo(() => summary(project, all), [project, all]);
   const clauseById = useMemo(() => new Map(project.clauses.map((c) => [c.id, c])), [project]);
 
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>("out");
   const shown = all.filter((r) => (filter === "all" ? true : filter === "leaked" ? r.leaked : r.a.verdict === filter));
   const firstOut = all.find((r) => r.leaked && r.a.verdict === "out") ?? all[0];
   const [selId, setSelId] = useState(firstOut.id);
@@ -51,7 +51,7 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
     { id: "out", label: "Out of scope", n: all.filter((r) => r.a.verdict === "out").length },
     { id: "unclear", label: "Unclear", n: all.filter((r) => r.a.verdict === "unclear").length },
     { id: "in", label: "In scope", n: all.filter((r) => r.a.verdict === "in").length },
-    { id: "leaked", label: "Built without a CR", n: s.leakedCount },
+    { id: "leaked", label: "Done without approval", n: s.leakedCount },
   ];
 
   const aiLabel = analysis.source === "gemini" ? `Gemini (${analysis.model})` : "keyword heuristic";
@@ -78,9 +78,9 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
             <p className="eyebrow">{project.client} · {project.name} · fixed price {project.budgetHours}h · week {weeks(project)} of {totalWeeks(project)}</p>
             <h1>The client has asked for <em>{fmtH(s.outHours)}</em> of work the price does not cover.</h1>
             <p className="lede">
-              {s.count.out} of {s.count.total} requests in the Notion log fall outside the signed SOW: <strong>{fmtUsd(s.outCost)}</strong> at ${project.rate}/h,{" "}
+              {s.count.out} of {s.count.total} requests in the Notion log fall outside the signed SOW (statement of work, the contract that lists what was agreed): <strong>{fmtUsd(s.outCost)}</strong> at ${project.rate}/h,{" "}
               <strong>{pct(s.budgetShare)}</strong> of the budget and about <strong>{s.scheduleDays} working days</strong>.{" "}
-              {s.leakedCount > 0 && <><strong>{fmtH(s.leakedHours)}</strong> of out-of-scope or unconfirmed work is already in progress or done without a change request.</>}
+              {s.leakedCount > 0 && <><strong>{fmtH(s.leakedHours)}</strong> of out-of-scope or unconfirmed work is already in progress or done without the client's approval of extra pay (a "change request").</>}
             </p>
           </div>
           <BudgetBars project={project} s={s} />
@@ -103,9 +103,9 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
             <small>{fmtH(s.unclearHours)} to confirm with the client</small>
           </div>
           <div className="card stat out">
-            <div><Hammer size={15} /> Built without a CR</div>
+            <div><Hammer size={15} /> Done without approval</div>
             <strong>{fmtUsd(s.leakedCost)}</strong>
-            <small>{s.leakedCount} requests in progress or done, {fmtH(s.leakedHours)}</small>
+            <small>{s.leakedCount} extra requests already in progress or done, {fmtH(s.leakedHours)}</small>
           </div>
         </section>
 
@@ -135,7 +135,7 @@ export default function Dashboard({ project, analysis }: { project: Project; ana
             <div className="panelHead">
               <div>
                 <h2><ScrollText size={18} /> Request log</h2>
-                <p>Every task and client request from the Notion database, checked against the SOW. Click a row for the reasoning.</p>
+                <p>Every task and client request from the Notion database, checked against the SOW. Showing the out-of-scope ones first; use the tabs to see the rest. Click a row for the reasoning.</p>
               </div>
             </div>
             <div className="chips" role="tablist">
