@@ -28,7 +28,7 @@
   --budget: #c9c4b9;
 }
 
-@media (prefers-color-scheme: dark) {
+@media not all {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
     --page: #121212;
@@ -271,3 +271,26 @@ h3 { font-size: 14.5px; }
 .pickList button:hover { border-color: var(--ink); }
 .pickList strong { display: block; font-size: 15px; }
 .skip { justify-self: start; background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; }
+
+/* ---------- ask Claude ---------- */
+.ask { padding: 18px 20px; display: grid; gap: 10px; }
+.askExamples { display: flex; flex-wrap: wrap; gap: 8px; }
+.askExamples button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); font-size: 13px; }
+.ask form { display: flex; gap: 8px; }
+.ask input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); }
+.ask form button { padding: 9px 18px; border-radius: 8px; border: 0; background: var(--chip-on); color: var(--chip-on-ink); font-weight: 650; }
+.askAnswer { white-space: pre-wrap; color: var(--ink); }
+.askAnswer:empty { display: none; }
+
+/* ---------- look: a marked-up contract (paper, serif headings, red pen) ---------- */
+:root { --page: #f4efe4; --card: #fffdf8; --line: #d9d0bd; --ink: #23201a; --muted: #6a6252; --chip: #efe8d8; --chip-on: #8f2d1f; --chip-on-ink: #fffdf8; --sel: #fbeedb; }
+body { background-image: linear-gradient(90deg, transparent 27px, rgba(184, 74, 56, 0.28) 27px 28px, transparent 28px); background-attachment: fixed; }
+h1, h2, h3, .brand, .stat > strong { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
+h1 { font-weight: 400; }
+h1 em { text-decoration: underline wavy var(--out); text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
+.top { border-bottom: 3px double var(--ink); }
+.logo { border-radius: 50%; background: var(--chip-on); color: var(--card); }
+.card, .budget, .chip, .ghost, .chips button, .askExamples button, .ask input, .ask form button, .pickList button { border-radius: 3px; }
+.card { box-shadow: 3px 3px 0 rgba(35, 32, 26, 0.07); }
+.brief { border-top: 3px solid var(--chip-on); }
+.brief span::before { content: "§ "; color: var(--out); }

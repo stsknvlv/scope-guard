@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check, Code2, Copy, Hammer, Inbox, ScrollText, Search, ShieldAlert, ShieldCheck, Sparkles, TriangleAlert, CircleHelp } from "lucide-react";
+import AskClaude from "./ask";
 import { changeRequestMarkdown, heuristicAssess, matchClauses } from "../lib/classify";
 import { byRequester, clausePressure, cumulative, fmtH, fmtUsd, rows, summary, totalWeeks, weeks, type Row } from "../lib/metrics";
 import { VERDICT_LABEL, type Analysis, type Assessment, type Clause, type Project, type Verdict } from "../lib/types";
@@ -91,6 +92,8 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
           </div>
           <BudgetBars project={project} s={s} />
         </section>
+
+        <AskClaude source={project.source} examples={["Who asks for the most extra work?", "What should I tell the client?", "Which extra items are already being built?"]} />
 
         <section className="stats">
           <div className="card stat">
