@@ -28,7 +28,7 @@
   --budget: #c9c4b9;
 }
 
-@media not all {
+@media all {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
     --page: #121212;
@@ -282,15 +282,16 @@ h3 { font-size: 14.5px; }
 .askAnswer { white-space: pre-wrap; color: var(--ink); }
 .askAnswer:empty { display: none; }
 
-/* ---------- look: a marked-up contract (paper, serif headings, red pen) ---------- */
-:root { --page: #f4efe4; --card: #fffdf8; --line: #d9d0bd; --ink: #23201a; --muted: #6a6252; --chip: #efe8d8; --chip-on: #8f2d1f; --chip-on-ink: #fffdf8; --sel: #fbeedb; }
-body { background-image: linear-gradient(90deg, transparent 27px, rgba(184, 74, 56, 0.28) 27px 28px, transparent 28px); background-attachment: fixed; }
-h1, h2, h3, .brand, .stat > strong { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
-h1 { font-weight: 400; }
-h1 em { text-decoration: underline wavy var(--out); text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
-.top { border-bottom: 3px double var(--ink); }
-.logo { border-radius: 50%; background: var(--chip-on); color: var(--card); }
-.card, .budget, .chip, .ghost, .chips button, .askExamples button, .ask input, .ask form button, .pickList button { border-radius: 3px; }
-.card { box-shadow: 3px 3px 0 rgba(35, 32, 26, 0.07); }
-.brief { border-top: 3px solid var(--chip-on); }
-.brief span::before { content: "§ "; color: var(--out); }
+/* ---------- look: calm and dark, in the spirit of Steerdesk ---------- */
+:root, :root:where(:not([data-theme="light"])) {
+  color-scheme: dark;
+  --page: #101219; --card: #191c27; --line: #2b3040; --ink: #f1f3fb; --muted: #a6aec2; --faint: #7d869c;
+  --grid: #262b3b; --axis: #3a4156; --chip: #222637; --chip-on: #8fb4ff; --chip-on-ink: #101828; --sel: #232840;
+}
+.top { background: #151720; }
+.logo { background: var(--chip); color: #8fb4ff; border: 1px solid var(--line); border-radius: 10px; }
+.content { max-width: 1120px; gap: 14px; }
+h1 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2; letter-spacing: -0.025em; }
+h1 em { color: #8fb4ff; }
+.card, .budget { border-radius: 12px; }
+.brief span { color: #8fb4ff; }
