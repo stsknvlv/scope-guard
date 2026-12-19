@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check, Code2, Copy, Hammer, Inbox, ScrollText, Search, ShieldAlert, ShieldCheck, Sparkles, TriangleAlert, CircleHelp } from "lucide-react";
 import AskClaude from "./ask";
+import LiveUpdates from "./live-updates";
 import { changeRequestMarkdown, heuristicAssess, matchClauses } from "../lib/classify";
 import { byRequester, clausePressure, cumulative, fmtH, fmtUsd, rows, summary, totalWeeks, weeks, type Row } from "../lib/metrics";
 import { VERDICT_LABEL, type Analysis, type Assessment, type Clause, type Project, type Verdict } from "../lib/types";
@@ -92,6 +93,16 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
           </div>
           <BudgetBars project={project} s={s} />
         </section>
+
+        <LiveUpdates
+          product="Scope Guard"
+          intro="Get a short message when extra work piles up, even when you are away from your desk. Pick where it should arrive and what counts as urgent."
+          rules={[
+            { id: "new", label: "a new out-of-scope request arrives", message: `New out-of-scope request: "${firstOut.title}", about ${fmtH(firstOut.a.hours)}. A draft change request is ready.` },
+            { id: "leak", label: "extra work is built without approval", message: `${fmtH(s.leakedHours)} of extra work is already in progress or done without an approved change request (${s.leakedCount} requests).` },
+            { id: "budget", label: "extras grow past a share of the budget", message: `Extra requests now equal ${pct(s.budgetShare)} of the budget: ${fmtUsd(s.outCost)} at ${project.rate}/h.` },
+          ]}
+        />
 
         <AskClaude source={project.source} examples={["Who asks for the most extra work?", "What should I tell the client?", "Which extra items are already being built?"]} />
 
