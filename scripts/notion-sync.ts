@@ -9,6 +9,8 @@ import { notion, num, select, text } from "../lib/notion";
 import { VERDICT_LABEL, type Analysis, type Project } from "../lib/types";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+const sharedEnv = process.env.NOTION_ENV_FILE ?? "../../Claude Files/notion.env"; // optional credentials file kept outside the repo
+if (existsSync(sharedEnv)) process.loadEnvFile(sharedEnv);
 
 async function main() {
   const project: Project = JSON.parse(readFileSync("data/project.notion.json", "utf8"));

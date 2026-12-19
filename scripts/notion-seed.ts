@@ -13,6 +13,8 @@ import { date, notion, num, select, STATE_FILE, text, title, type SeedState } fr
 import type { Project } from "../lib/types";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+const sharedEnv = process.env.NOTION_ENV_FILE ?? "../../Claude Files/notion.env"; // optional credentials file kept outside the repo
+if (existsSync(sharedEnv)) process.loadEnvFile(sharedEnv);
 
 async function main() {
   if (existsSync(STATE_FILE)) throw new Error(`${STATE_FILE} exists: the project is already seeded. Delete the file to seed again.`);

@@ -31,11 +31,20 @@ export default function Page() {
       project: JSON.parse(readFileSync("data/project.jira.json", "utf8")) as Project,
     });
   }
-  sources.push({
-    id: "notion",
-    label: "Notion (sample)",
-    note: "Sample data laid out like a Notion database. The Notion importer is included but not connected to a live workspace.",
-    project,
-  });
+  if (existsSync("data/project.notion.json")) {
+    sources.push({
+      id: "notion",
+      label: "Notion",
+      note: "A real Notion workspace (scope register and request log as two databases), read back through the Notion API.",
+      project: JSON.parse(readFileSync("data/project.notion.json", "utf8")) as Project,
+    });
+  } else {
+    sources.push({
+      id: "notion",
+      label: "Notion (sample)",
+      note: "Sample data laid out like a Notion database. The Notion importer is included but not connected to a live workspace.",
+      project,
+    });
+  }
   return <Dashboard sources={sources} analysis={analysis} />;
 }

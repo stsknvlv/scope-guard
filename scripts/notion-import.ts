@@ -14,6 +14,8 @@ import { queryAll, read, STATE_FILE, type SeedState } from "../lib/notion";
 import type { Clause, Project, ScopeRequest } from "../lib/types";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+const sharedEnv = process.env.NOTION_ENV_FILE ?? "../../Claude Files/notion.env"; // optional credentials file kept outside the repo
+if (existsSync(sharedEnv)) process.loadEnvFile(sharedEnv);
 
 async function main() {
   const state: Partial<SeedState> = existsSync(STATE_FILE) ? JSON.parse(readFileSync(STATE_FILE, "utf8")) : {};
@@ -48,6 +50,7 @@ async function main() {
       channel: (read.select(p.Channel) ?? "Email") as ScopeRequest["channel"],
       date: read.date(p.Date) ?? pg.created_time.slice(0, 10),
       status: (read.select(p.Status) ?? "New") as ScopeRequest["status"],
+      expected: base.requests.find((b) => b.id === read.text(p.ID))?.expected, // hand label, not stored in Notion
       url: pg.url,
     };
   });

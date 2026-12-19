@@ -12,7 +12,7 @@ for it, and how much the team is already building without approval.
 **Live demo:** https://scope-guard-demo.vercel.app
 
 The public demo runs on a synthetic project. It needs no accounts or keys to browse.
-Visitors trigger no Notion or ClickUp calls; the optional "Ask Claude" box calls the Claude API (see below).
+Visitors trigger no Notion, Jira or ClickUp calls; the optional "Ask Claude" box calls the Claude API (see below).
 
 ## What you see
 
@@ -73,7 +73,7 @@ When the page opens it asks where the team keeps its requests, and a switcher in
 
 - **Jira** is real too: `npm run jira:seed` creates a Jira Cloud project (default key `SGDEMO`) with one issue per request, and `npm run jira:import` reads it back into `data/project.jira.json` (all 49 requests match). Needs `JIRA_EMAIL` and `JIRA_TOKEN` (an Atlassian API token) only to refresh the data, not to run the demo.
 - **ClickUp** is real: `npm run clickup:seed` creates a "Scope Guard Demo" space with one task per request, and `npm run clickup:import` reads it back into `data/project.clickup.json`. The round trip is lossless (all 49 requests match the original data). The free ClickUp plan only has "to do" and "complete", so "in progress" and "declined" are kept as tags.
-- **Notion** is a sample: the data has Notion's layout and the importer scripts are included, but this demo is not connected to a live Notion workspace.
+- **Notion** is real: `npm run notion:seed` creates a project page with two databases (scope register and requests) in a Notion workspace, and `npm run notion:import` reads them back into `data/project.notion.json` (all 49 requests and 19 clauses match the original data). Needs `NOTION_TOKEN` (a Notion API token) and `NOTION_PARENT_PAGE_ID` only to refresh the data, not to run the demo.
 
 The SOW clauses are shared by both sources, and verdicts are keyed by request id, so they are identical in both. Only the request log changes with the tool.
 

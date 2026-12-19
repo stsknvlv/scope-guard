@@ -1,0 +1,923 @@
+{
+  "source": "notion",
+  "name": "Patient portal",
+  "client": "Harborview Dental Group",
+  "vendor": "Lantern Digital",
+  "start": "2026-09-07",
+  "end": "2026-11-27",
+  "asOf": "2026-11-06",
+  "rate": 110,
+  "budgetHours": 1080,
+  "dailyCapacity": 18,
+  "clauses": [
+    {
+      "id": "2.1",
+      "kind": "deliverable",
+      "title": "Patient accounts",
+      "text": "Patients can sign up with email, log in, reset a forgotten password and edit their contact details.",
+      "keywords": [
+        "sign up",
+        "signup",
+        "log in",
+        "login",
+        "password",
+        "profile",
+        "account",
+        "contact details"
+      ],
+      "beyond": [
+        "family",
+        "children",
+        "dependants",
+        "dependents",
+        "social login",
+        "google login"
+      ],
+      "breaks": []
+    },
+    {
+      "id": "2.2",
+      "kind": "deliverable",
+      "title": "Online booking",
+      "text": "Patients can see free slots and book, reschedule or cancel appointments at the group's three clinic locations. Each booking sends an email confirmation.",
+      "keywords": [
+        "book",
+        "booking",
+        "appointment",
+        "reschedule",
+        "cancel",
+        "slot",
+        "location",
+        "calendar"
+      ],
+      "beyond": [
+        "waitlist",
+        "wait list",
+        "recurring",
+        "family",
+        "children",
+        "group booking"
+      ],
+      "breaks": [
+        "fourth",
+        "new location",
+        "new clinic"
+      ]
+    },
+    {
+      "id": "2.3",
+      "kind": "deliverable",
+      "title": "Email reminders",
+      "text": "An email reminder goes out before each appointment. The lead time is configurable.",
+      "keywords": [
+        "reminder",
+        "remind"
+      ],
+      "beyond": [],
+      "breaks": []
+    },
+    {
+      "id": "2.4",
+      "kind": "deliverable",
+      "title": "Treatment history",
+      "text": "Patients can view, read-only, their past treatments and invoices as recorded in the practice management system (PMS).",
+      "keywords": [
+        "treatment",
+        "history",
+        "invoice",
+        "records",
+        "visits"
+      ],
+      "beyond": [
+        "upload",
+        "edit",
+        "x-ray",
+        "xray",
+        "scan"
+      ],
+      "breaks": []
+    },
+    {
+      "id": "2.5",
+      "kind": "deliverable",
+      "title": "Card payments",
+      "text": "Patients can pay open invoices by card through Stripe Checkout and receive an emailed receipt.",
+      "keywords": [
+        "pay",
+        "payment",
+        "stripe",
+        "card",
+        "receipt",
+        "checkout"
+      ],
+      "beyond": [
+        "apple pay",
+        "google pay",
+        "installment",
+        "instalment",
+        "paypal",
+        "subscription"
+      ],
+      "breaks": []
+    },
+    {
+      "id": "2.6",
+      "kind": "deliverable",
+      "title": "Secure messages",
+      "text": "Patients and front-desk staff can exchange text messages inside the portal, one conversation per patient.",
+      "keywords": [
+        "message",
+        "messages",
+        "messaging",
+        "inbox",
+        "front desk",
+        "conversation"
+      ],
+      "beyond": [
+        "attachment",
+        "attach",
+        "photo",
+        "upload",
+        "bulk",
+        "broadcast",
+        "all patients"
+      ],
+      "breaks": []
+    },
+    {
+      "id": "2.7",
+      "kind": "deliverable",
+      "title": "Staff admin",
+      "text": "Staff can manage opening hours, time off and slot templates per location, and see the list of upcoming bookings.",
+      "keywords": [
+        "admin",
+        "staff",
+        "practice manager",
+        "opening hours",
+        "holiday",
+        "holidays",
+        "time off",
+        "block",
+        "upcoming bookings"
+      ],
+      "beyond": [
+        "report",
+        "reports",
+        "export",
+        "analytics dashboard",
+        "no-show"
+      ],
+      "breaks": []
+    },
+    {
+      "id": "2.8",
+      "kind": "deliverable",
+      "title": "PMS integration",
+      "text": "One-way sync of appointments from the portal into the clinic's practice management system through its REST API.",
+      "keywords": [
+        "pms",
+        "sync",
+        "practice management",
+        "integration"
+      ],
+      "beyond": [],
+      "breaks": [
+        "two-way",
+        "two way",
+        "back from",
+        "from the pms",
+        "bidirectional",
+        "both ways"
+      ]
+    },
+    {
+      "id": "2.9",
+      "kind": "deliverable",
+      "title": "Responsive web",
+      "text": "The portal works in current desktop and mobile browsers (last two versions of Chrome, Safari, Edge and Firefox).",
+      "keywords": [
+        "layout",
+        "mobile browser",
+        "small screen",
+        "small phones",
+        "responsive",
+        "safari",
+        "chrome",
+        "breaks on"
+      ],
+      "beyond": [],
+      "breaks": []
+    },
+    {
+      "id": "2.10",
+      "kind": "deliverable",
+      "title": "Accessibility",
+      "text": "Patient-facing pages meet WCAG 2.1 AA.",
+      "keywords": [
+        "accessibility",
+        "wcag",
+        "screen reader",
+        "contrast",
+        "keyboard"
+      ],
+      "beyond": [],
+      "breaks": []
+    },
+    {
+      "id": "2.11",
+      "kind": "deliverable",
+      "title": "Usage analytics",
+      "text": "Google Analytics 4 with page views and a booking funnel (start, slot chosen, confirmed).",
+      "keywords": [
+        "analytics",
+        "ga4",
+        "google analytics",
+        "funnel",
+        "tracking"
+      ],
+      "beyond": [],
+      "breaks": []
+    },
+    {
+      "id": "3.1",
+      "kind": "limit",
+      "title": "Design revisions",
+      "text": "Visual design includes up to two rounds of revisions per page template.",
+      "keywords": [
+        "design",
+        "redesign",
+        "revision",
+        "round",
+        "homepage look"
+      ],
+      "beyond": [],
+      "breaks": [
+        "third round",
+        "another round",
+        "one more round",
+        "round 3"
+      ],
+      "extraHours": 16
+    },
+    {
+      "id": "4.1",
+      "kind": "exclusion",
+      "title": "Native mobile apps",
+      "text": "Native iOS and Android apps and app store publishing.",
+      "keywords": [
+        "native app",
+        "iphone app",
+        "ios app",
+        "android app",
+        "app store",
+        "play store",
+        "mobile app"
+      ],
+      "beyond": [],
+      "breaks": [],
+      "extraHours": 320
+    },
+    {
+      "id": "4.2",
+      "kind": "exclusion",
+      "title": "SMS and push",
+      "text": "SMS, WhatsApp and push notifications.",
+      "keywords": [
+        "sms",
+        "text message",
+        "whatsapp",
+        "push notification",
+        "push notifications"
+      ],
+      "beyond": [],
+      "breaks": [],
+      "extraHours": 28
+    },
+    {
+      "id": "4.3",
+      "kind": "exclusion",
+      "title": "Localisation",
+      "text": "Languages other than English.",
+      "keywords": [
+        "spanish",
+        "translation",
+        "translate",
+        "language",
+        "languages",
+        "localisation",
+        "localization",
+        "bilingual"
+      ],
+      "beyond": [],
+      "breaks": [],
+      "extraHours": 90
+    },
+    {
+      "id": "4.4",
+      "kind": "exclusion",
+      "title": "Insurance",
+      "text": "Insurance eligibility checks and claims.",
+      "keywords": [
+        "insurance",
+        "eligibility",
+        "claim",
+        "claims",
+        "insurer"
+      ],
+      "beyond": [],
+      "breaks": [],
+      "extraHours": 64
+    },
+    {
+      "id": "4.5",
+      "kind": "exclusion",
+      "title": "Data migration",
+      "text": "Migrating accounts or data from the previous patient portal.",
+      "keywords": [
+        "migrate",
+        "migration",
+        "old portal",
+        "import accounts",
+        "existing accounts",
+        "previous portal"
+      ],
+      "beyond": [],
+      "breaks": [],
+      "extraHours": 40
+    },
+    {
+      "id": "4.6",
+      "kind": "exclusion",
+      "title": "Content and marketing",
+      "text": "Copywriting, blog content, photography and SEO work.",
+      "keywords": [
+        "blog",
+        "copywriting",
+        "articles",
+        "seo",
+        "photography",
+        "marketing"
+      ],
+      "beyond": [],
+      "breaks": [],
+      "extraHours": 24
+    },
+    {
+      "id": "4.7",
+      "kind": "exclusion",
+      "title": "Telehealth",
+      "text": "Video or audio consultations.",
+      "keywords": [
+        "video consultation",
+        "video consultations",
+        "video call",
+        "telehealth",
+        "teledentistry"
+      ],
+      "beyond": [],
+      "breaks": [],
+      "extraHours": 120
+    }
+  ],
+  "requests": [
+    {
+      "id": "REQ-001",
+      "title": "Password reset by email",
+      "body": "Patients forget passwords all the time. Please make sure they can reset it themselves by email.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Meeting",
+      "date": "2026-09-08",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Password-reset-by-email-43be0a1d2ac1817cb685d78d0e7c90f6"
+    },
+    {
+      "id": "REQ-002",
+      "title": "Show all three locations in booking",
+      "body": "Booking should let patients pick any of our three locations and see the free slots there.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-09-08",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Show-all-three-locations-in-booking-43be0a1d2ac1811ebbdff4b5f0d011a9"
+    },
+    {
+      "id": "REQ-003",
+      "title": "Clinic address in the confirmation email",
+      "body": "The booking confirmation email should include the clinic address and a map link.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-09-09",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Clinic-address-in-the-confirmation-email-43be0a1d2ac1810cb11fd4cfcf95eb24"
+    },
+    {
+      "id": "REQ-004",
+      "title": "Use our brand colours in the header",
+      "body": "Please use our teal and navy in the portal header and buttons instead of the default blue.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Meeting",
+      "date": "2026-09-10",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Use-our-brand-colours-in-the-header-43be0a1d2ac1816895d4fa48da38a3b4"
+    },
+    {
+      "id": "REQ-005",
+      "title": "Phone number field in the profile",
+      "body": "Add a mobile phone number field to the patient profile so the front desk can call if needed.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-11",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Phone-number-field-in-the-profile-43be0a1d2ac18112a1d2c0bafa91502f"
+    },
+    {
+      "id": "REQ-006",
+      "title": "Appointment reminders by SMS too",
+      "body": "Half our patients never read email. Can reminders also go out as an SMS the day before?",
+      "from": "Dr. Lena Ortiz (owner)",
+      "channel": "Call",
+      "date": "2026-09-14",
+      "status": "In progress",
+      "expected": "out",
+      "url": "https://app.notion.com/p/Appointment-reminders-by-SMS-too-43be0a1d2ac18110b773eb069dd63bbc"
+    },
+    {
+      "id": "REQ-007",
+      "title": "Reminder 48 hours ahead instead of 24",
+      "body": "We would like the reminder to go out two days before the appointment, not one.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-15",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Reminder-48-hours-ahead-instead-of-24-43be0a1d2ac18148aef5d71b62e0cf47"
+    },
+    {
+      "id": "REQ-008",
+      "title": "Larger logo on the login page",
+      "body": "The logo on the login page looks small on desktop. Can we make it bigger?",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Slack",
+      "date": "2026-09-16",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Larger-logo-on-the-login-page-43be0a1d2ac18150b4e4d0b4432ec973"
+    },
+    {
+      "id": "REQ-009",
+      "title": "Show dentist name in treatment history",
+      "body": "In the treatment history, show which dentist did each treatment and the date.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-09-17",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Show-dentist-name-in-treatment-history-43be0a1d2ac1812d9b99cc212664265b"
+    },
+    {
+      "id": "REQ-010",
+      "title": "Ask for confirmation before cancelling",
+      "body": "When a patient taps cancel on an appointment, ask them to confirm first. Two people cancelled by accident this week.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-18",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Ask-for-confirmation-before-cancelling-43be0a1d2ac181b58db0d0f239c64c2d"
+    },
+    {
+      "id": "REQ-011",
+      "title": "Spanish version of the portal",
+      "body": "About a third of our patients prefer Spanish. We need the whole portal in Spanish as well.",
+      "from": "Dr. Lena Ortiz (owner)",
+      "channel": "Meeting",
+      "date": "2026-09-21",
+      "status": "New",
+      "expected": "out",
+      "url": "https://app.notion.com/p/Spanish-version-of-the-portal-43be0a1d2ac18168b872c5c572aa2dab"
+    },
+    {
+      "id": "REQ-012",
+      "title": "Invoices sorted newest first",
+      "body": "The invoice list in the patient area should show the newest invoice first.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-09-22",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Invoices-sorted-newest-first-43be0a1d2ac181babf12e60002c36533"
+    },
+    {
+      "id": "REQ-013",
+      "title": "20-minute slots for hygiene visits",
+      "body": "Hygiene visits are 20 minutes, not 30. Staff need a slot template for that at each location.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Call",
+      "date": "2026-09-23",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/20-minute-slots-for-hygiene-visits-43be0a1d2ac1819bac1df8c1d837eb26"
+    },
+    {
+      "id": "REQ-014",
+      "title": "Clinic name in reminder subject lines",
+      "body": "Reminder emails should have the clinic name in the subject so patients know which location it is.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Email",
+      "date": "2026-09-24",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Clinic-name-in-reminder-subject-lines-43be0a1d2ac181939058ee23a08c5c05"
+    },
+    {
+      "id": "REQ-015",
+      "title": "Relax the password rules",
+      "body": "Patients complain the password rules are too strict. Eight characters is enough for us.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-25",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Relax-the-password-rules-43be0a1d2ac181f79f9de917f97b06df"
+    },
+    {
+      "id": "REQ-016",
+      "title": "Patients attach photos to messages",
+      "body": "Patients want to attach a photo of the problem tooth when they message the front desk.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-28",
+      "status": "In progress",
+      "expected": "unclear",
+      "url": "https://app.notion.com/p/Patients-attach-photos-to-messages-43be0a1d2ac181b4bcc9dbd73cd391e7"
+    },
+    {
+      "id": "REQ-017",
+      "title": "Unread badge on messages",
+      "body": "Show a badge with the number of unread messages in the portal menu.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-09-29",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Unread-badge-on-messages-43be0a1d2ac1811ca6f7c65a623f5ed3"
+    },
+    {
+      "id": "REQ-018",
+      "title": "Apple Pay at checkout",
+      "body": "Can patients pay invoices with Apple Pay? Most of them are on iPhones.",
+      "from": "Dr. Lena Ortiz (owner)",
+      "channel": "Email",
+      "date": "2026-09-30",
+      "status": "Done",
+      "expected": "unclear",
+      "url": "https://app.notion.com/p/Apple-Pay-at-checkout-43be0a1d2ac1819e861cef9bd06effd5"
+    },
+    {
+      "id": "REQ-019",
+      "title": "Check insurance eligibility before booking",
+      "body": "Before a patient books, check with their insurer whether the treatment is covered.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Meeting",
+      "date": "2026-10-01",
+      "status": "New",
+      "expected": "out",
+      "url": "https://app.notion.com/p/Check-insurance-eligibility-before-booking-43be0a1d2ac181759fb5fbbdcb33861b"
+    },
+    {
+      "id": "REQ-020",
+      "title": "Booking page is slow on mobile data",
+      "body": "On 4G the booking page takes about eight seconds to show the free slots. Can you look at it?",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-02",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Booking-page-is-slow-on-mobile-data-43be0a1d2ac181a69700e273d58b4d92"
+    },
+    {
+      "id": "REQ-021",
+      "title": "Fourth location opening in January",
+      "body": "We open a fourth clinic in January. It needs to be bookable from day one.",
+      "from": "Dr. Lena Ortiz (owner)",
+      "channel": "Call",
+      "date": "2026-10-05",
+      "status": "New",
+      "expected": "out",
+      "url": "https://app.notion.com/p/Fourth-location-opening-in-January-43be0a1d2ac181129037d56fc776e740"
+    },
+    {
+      "id": "REQ-022",
+      "title": "Block staff holidays in admin",
+      "body": "Staff need to block their holidays and time off in the admin so nobody books them.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "date": "2026-10-06",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Block-staff-holidays-in-admin-43be0a1d2ac181cc852bedfd7f004ea3"
+    },
+    {
+      "id": "REQ-023",
+      "title": "Filter upcoming bookings by location",
+      "body": "In the staff admin, let us filter the list of upcoming bookings by location.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-06",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Filter-upcoming-bookings-by-location-43be0a1d2ac181c58ceaf02973ac2b63"
+    },
+    {
+      "id": "REQ-024",
+      "title": "Amex cards are declined at checkout",
+      "body": "A patient with an Amex card could not pay an invoice. Visa and Mastercard work.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-07",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Amex-cards-are-declined-at-checkout-43be0a1d2ac18162b494f4f596dd9d8e"
+    },
+    {
+      "id": "REQ-025",
+      "title": "Invoice number on the receipt",
+      "body": "The emailed receipt should show the invoice number so our bookkeeper can match it.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-08",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Invoice-number-on-the-receipt-43be0a1d2ac181328217fbc5bb429e13"
+    },
+    {
+      "id": "REQ-026",
+      "title": "Help text for the email field on sign-up",
+      "body": "Patients type their name into the email field. Add a short hint under it.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-09",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Help-text-for-the-email-field-on-sign-up-43be0a1d2ac181109867e7332dccc9fd"
+    },
+    {
+      "id": "REQ-027",
+      "title": "Sync cancellations back from the PMS",
+      "body": "When we cancel in the PMS, it should also disappear from the portal, so the sync must go both ways.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-12",
+      "status": "New",
+      "expected": "out",
+      "url": "https://app.notion.com/p/Sync-cancellations-back-from-the-PMS-43be0a1d2ac181cf8782c0fec363cd6c"
+    },
+    {
+      "id": "REQ-028",
+      "title": "Third round of homepage design changes",
+      "body": "We showed the homepage to the board and they want another round of changes to the look.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Meeting",
+      "date": "2026-10-13",
+      "status": "Done",
+      "expected": "out",
+      "url": "https://app.notion.com/p/Third-round-of-homepage-design-changes-43be0a1d2ac1819e84fee5f036db96cb"
+    },
+    {
+      "id": "REQ-029",
+      "title": "Highlight today in the booking calendar",
+      "body": "Highlight today's date in the booking calendar so patients do not miss it.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-14",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Highlight-today-in-the-booking-calendar-43be0a1d2ac181f69e65c0432bc3b431"
+    },
+    {
+      "id": "REQ-030",
+      "title": "Contrast fixes after accessibility audit",
+      "body": "Our audit found low contrast on buttons and missing labels for screen readers. Please fix.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-15",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Contrast-fixes-after-accessibility-audit-43be0a1d2ac18179961dd972241eec22"
+    },
+    {
+      "id": "REQ-031",
+      "title": "Cookie consent banner for analytics",
+      "body": "Our lawyer wants a cookie consent banner before Google Analytics starts tracking visitors.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Email",
+      "date": "2026-10-16",
+      "status": "In progress",
+      "expected": "unclear",
+      "url": "https://app.notion.com/p/Cookie-consent-banner-for-analytics-43be0a1d2ac181bc979ee527304cd766"
+    },
+    {
+      "id": "REQ-032",
+      "title": "Family accounts",
+      "body": "Parents should book for their children from one account instead of creating one per child.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Call",
+      "date": "2026-10-19",
+      "status": "In progress",
+      "expected": "unclear",
+      "url": "https://app.notion.com/p/Family-accounts-43be0a1d2ac1815d892ff01ececf1ea6"
+    },
+    {
+      "id": "REQ-033",
+      "title": "Friendlier wording in the reminder email",
+      "body": "Please soften the wording of the reminder email. Our patients find it too formal.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-20",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Friendlier-wording-in-the-reminder-email-43be0a1d2ac18121b893dad43333ad47"
+    },
+    {
+      "id": "REQ-034",
+      "title": "Blog articles on dental hygiene",
+      "body": "Could your team write four blog articles a month for SEO?",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Email",
+      "date": "2026-10-21",
+      "status": "Declined",
+      "expected": "out",
+      "url": "https://app.notion.com/p/Blog-articles-on-dental-hygiene-43be0a1d2ac181559952e8bd269b1e9a"
+    },
+    {
+      "id": "REQ-035",
+      "title": "Half-day time off in the admin",
+      "body": "Staff sometimes take only the morning off. Let them block half a day.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "date": "2026-10-22",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Half-day-time-off-in-the-admin-43be0a1d2ac1812f9d52fea28ec4277c"
+    },
+    {
+      "id": "REQ-036",
+      "title": "Import 4,000 accounts from the old portal",
+      "body": "We want all existing accounts from the previous portal moved over so nobody has to sign up again.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Call",
+      "date": "2026-10-23",
+      "status": "In progress",
+      "expected": "out",
+      "url": "https://app.notion.com/p/Import-4-000-accounts-from-the-old-portal-43be0a1d2ac1812093d4d6e3c51a851c"
+    },
+    {
+      "id": "REQ-037",
+      "title": "Next appointment on the home screen",
+      "body": "After login, show the patient's next appointment at the top of the home screen.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-23",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Next-appointment-on-the-home-screen-43be0a1d2ac18180a183c38e8a812eba"
+    },
+    {
+      "id": "REQ-038",
+      "title": "Waitlist for earlier slots",
+      "body": "If a slot frees up, notify patients on a waitlist so they can grab the earlier time.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-26",
+      "status": "New",
+      "expected": "unclear",
+      "url": "https://app.notion.com/p/Waitlist-for-earlier-slots-43be0a1d2ac181c2a1b8c9baca42238d"
+    },
+    {
+      "id": "REQ-039",
+      "title": "PDF receipts after card payment",
+      "body": "After paying by card, the patient should get the receipt by email as a PDF.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-10-27",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/PDF-receipts-after-card-payment-43be0a1d2ac1812d8b49d23ec6b57c79"
+    },
+    {
+      "id": "REQ-040",
+      "title": "Booking funnel in Google Analytics",
+      "body": "Make sure we can see in Google Analytics where people drop out of booking.",
+      "from": "Sam Okafor (marketing)",
+      "channel": "Email",
+      "date": "2026-10-28",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Booking-funnel-in-Google-Analytics-43be0a1d2ac1814296fcc3d43d521b89"
+    },
+    {
+      "id": "REQ-041",
+      "title": "Keep the same dentist when rescheduling",
+      "body": "When a patient reschedules, the same dentist should be preselected.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-10-29",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Keep-the-same-dentist-when-rescheduling-43be0a1d2ac18184898bfcbdcf0de21d"
+    },
+    {
+      "id": "REQ-042",
+      "title": "Typo in the treatment history title",
+      "body": "The treatment history page title says 'Treatements'. Please fix.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "date": "2026-10-30",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Typo-in-the-treatment-history-title-43be0a1d2ac181d0ae70f89029617955"
+    },
+    {
+      "id": "REQ-043",
+      "title": "Monthly no-show report",
+      "body": "The practice manager needs a monthly report of no-shows per location, exportable to Excel.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Meeting",
+      "date": "2026-11-02",
+      "status": "New",
+      "expected": "unclear",
+      "url": "https://app.notion.com/p/Monthly-no-show-report-43be0a1d2ac1811b81a4e82d27ce1086"
+    },
+    {
+      "id": "REQ-044",
+      "title": "Message all patients about a closure",
+      "body": "Front desk needs to message all patients at once when a clinic closes for the day.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-11-03",
+      "status": "New",
+      "expected": "unclear",
+      "url": "https://app.notion.com/p/Message-all-patients-about-a-closure-43be0a1d2ac181c7bf3ecb03bcc9110c"
+    },
+    {
+      "id": "REQ-045",
+      "title": "Booking page breaks on small phones",
+      "body": "On small Android phones the booking page layout breaks and the confirm button is hidden.",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Slack",
+      "date": "2026-11-03",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Booking-page-breaks-on-small-phones-43be0a1d2ac18144a106d90c903f4de1"
+    },
+    {
+      "id": "REQ-046",
+      "title": "Screen reader skips booking errors",
+      "body": "A patient using a screen reader says the form errors on the booking page are not announced.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-11-04",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Screen-reader-skips-booking-errors-43be0a1d2ac18177ae8bd6c2eab87668"
+    },
+    {
+      "id": "REQ-047",
+      "title": "Open next month's slots from a template",
+      "body": "Staff want to open all slots for next month from a slot template in one go.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Slack",
+      "date": "2026-11-05",
+      "status": "In progress",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Open-next-month-s-slots-from-a-template-43be0a1d2ac18143b373dde062b9fcf0"
+    },
+    {
+      "id": "REQ-048",
+      "title": "Patient asks to delete their account",
+      "body": "A patient wrote that they want their account and data deleted. Can they do it themselves?",
+      "from": "Priya Nair (front desk lead)",
+      "channel": "Email",
+      "date": "2026-11-05",
+      "status": "New",
+      "expected": "unclear",
+      "url": "https://app.notion.com/p/Patient-asks-to-delete-their-account-43be0a1d2ac18159a681c7e6de8c53eb"
+    },
+    {
+      "id": "REQ-049",
+      "title": "Receipts land in spam",
+      "body": "Several patients say the emailed receipts end up in their spam folder.",
+      "from": "Mark Chen (practice manager)",
+      "channel": "Email",
+      "date": "2026-11-06",
+      "status": "Done",
+      "expected": "in",
+      "url": "https://app.notion.com/p/Receipts-land-in-spam-43be0a1d2ac1811b979cd98dfa1849b2"
+    }
+  ]
+}

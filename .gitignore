@@ -8,8 +8,8 @@ next-env.d.ts
 .vercel
 .claude/
 .notion-seed-state.json
-data/project.notion.json
 
 .vercel
 .clickup-seed-state.json
 .jira-seed-state.json
+.notion-seed-state.json
