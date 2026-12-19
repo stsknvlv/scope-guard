@@ -86,7 +86,7 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
             <p className="eyebrow">{project.client} · {project.name} · fixed price {project.budgetHours}h · week {weeks(project)} of {totalWeeks(project)}</p>
             <h1>The client has asked for <em>{fmtH(s.outHours)}</em> of work the price does not cover.</h1>
             <p className="lede">
-              {s.count.out} of {s.count.total} requests in the {project.source === "clickup" ? "ClickUp" : "Notion"} log fall outside the signed SOW (statement of work, the contract that lists what was agreed): <strong>{fmtUsd(s.outCost)}</strong> at ${project.rate}/h,{" "}
+              {s.count.out} of {s.count.total} requests in the {project.source === "clickup" ? "ClickUp" : project.source === "jira" ? "Jira" : "Notion"} log fall outside the signed SOW (statement of work, the contract that lists what was agreed): <strong>{fmtUsd(s.outCost)}</strong> at ${project.rate}/h,{" "}
               <strong>{pct(s.budgetShare)}</strong> of the budget and about <strong>{s.scheduleDays} working days</strong>.{" "}
               {s.leakedCount > 0 && <><strong>{fmtH(s.leakedHours)}</strong> of out-of-scope or unconfirmed work is already in progress or done without the client's approval of extra pay (a "change request").</>}
             </p>

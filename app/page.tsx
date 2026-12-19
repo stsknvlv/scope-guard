@@ -23,6 +23,14 @@ export default function Page() {
       project: JSON.parse(readFileSync("data/project.clickup.json", "utf8")) as Project,
     });
   }
+  if (existsSync("data/project.jira.json")) {
+    sources.push({
+      id: "jira",
+      label: "Jira",
+      note: "A real Jira Cloud project, read back through the Jira API.",
+      project: JSON.parse(readFileSync("data/project.jira.json", "utf8")) as Project,
+    });
+  }
   sources.push({
     id: "notion",
     label: "Notion (sample)",

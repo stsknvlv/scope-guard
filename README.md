@@ -71,6 +71,7 @@ Below the headline there is a box where a visitor can ask a question about the d
 
 When the page opens it asks where the team keeps its requests, and a switcher in the header changes it later (`?source=clickup` or `?source=notion` opens a link pre-selected).
 
+- **Jira** is real too: `npm run jira:seed` creates a Jira Cloud project (default key `SGDEMO`) with one issue per request, and `npm run jira:import` reads it back into `data/project.jira.json` (all 49 requests match). Needs `JIRA_EMAIL` and `JIRA_TOKEN` (an Atlassian API token) only to refresh the data, not to run the demo.
 - **ClickUp** is real: `npm run clickup:seed` creates a "Scope Guard Demo" space with one task per request, and `npm run clickup:import` reads it back into `data/project.clickup.json`. The round trip is lossless (all 49 requests match the original data). The free ClickUp plan only has "to do" and "complete", so "in progress" and "declined" are kept as tags.
 - **Notion** is a sample: the data has Notion's layout and the importer scripts are included, but this demo is not connected to a live Notion workspace.
 

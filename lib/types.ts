@@ -32,7 +32,7 @@ export interface ScopeRequest {
 }
 
 export interface Project {
-  source: "synthetic" | "notion" | "clickup";
+  source: "synthetic" | "notion" | "clickup" | "jira";
   name: string;
   client: string;
   vendor: string;

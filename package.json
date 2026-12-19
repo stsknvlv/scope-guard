@@ -16,7 +16,9 @@
     "notion:import": "tsx scripts/notion-import.ts",
     "notion:sync": "tsx scripts/notion-sync.ts",
     "clickup:seed": "tsx scripts/clickup-seed.ts",
-    "clickup:import": "tsx scripts/clickup-import.ts"
+    "clickup:import": "tsx scripts/clickup-import.ts",
+    "jira:seed": "tsx scripts/jira-seed.ts",
+    "jira:import": "tsx scripts/jira-import.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",
