@@ -325,9 +325,7 @@ h1 em { color: #8fb4ff; }
 .luBubble { padding: 9px 12px; border-radius: 14px 14px 14px 4px; font-size: 14px; line-height: 1.4; background: var(--chip); border: 1px solid var(--line); }
 .luBubble small { display: block; text-align: right; font-size: 11px; color: var(--faint); margin-top: 2px; }
 .luPhone.ch-telegram .luBubble { border-left: 3px solid #2aabee; }
-.luPhone.ch-whatsapp .luBubble { border-left: 3px solid #25d366; }
 .luPhone.ch-slack .luBubble { border-left: 3px solid #e01e5a; }
-.luPhone.ch-teams .luBubble { border-left: 3px solid #7b83eb; }
 .luPhone.ch-email .luBubble { border-left: 3px solid var(--muted); }
 .luNote { font-size: 12.5px; color: var(--faint); }
 .content > .lu { order: 7; }
