@@ -5,7 +5,7 @@ import { Check, Code2, Copy, Hammer, Inbox, ScrollText, Search, ShieldAlert, Shi
 import AskClaude from "./ask";
 import LiveUpdates from "./live-updates";
 import { changeRequestMarkdown, heuristicAssess, matchClauses } from "../lib/classify";
-import { byRequester, clausePressure, cumulative, fmtH, fmtUsd, rows, summary, totalWeeks, weeks, type Row } from "../lib/metrics";
+import { byRequester, clausePressure, cumulative, fmtH, fmtUsd, rows, clientSummary, summary, totalWeeks, weeks, type Row } from "../lib/metrics";
 import { VERDICT_LABEL, type Analysis, type Assessment, type Clause, type Project, type Verdict } from "../lib/types";
 
 // Set NEXT_PUBLIC_REPO_URL in Vercel to show the source link.
@@ -91,7 +91,7 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
               {s.leakedCount > 0 && <><strong>{fmtH(s.leakedHours)}</strong> of out-of-scope or unconfirmed work is already in progress or done without the client's approval of extra pay (a "change request").</>}
             </p>
           </div>
-          <BudgetBars project={project} s={s} />
+          <BudgetBars project={project} s={s} message={clientSummary(project, all)} />
         </section>
 
         <LiveUpdates
@@ -193,7 +193,7 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
               </table>
             </div>
           </div>
-          <Detail r={sel} clauseById={clauseById} project={project} aiLabel={aiLabel} />
+          <Detail key={sel.id} r={sel} clauseById={clauseById} project={project} aiLabel={aiLabel} />
         </section>
 
         <section className="split even">
@@ -243,7 +243,17 @@ function View({ project, analysis, switcher }: { project: Project; analysis: Ana
 
 // ---------- hero bars ----------
 
-function BudgetBars({ project, s }: { project: Project; s: ReturnType<typeof summary> }) {
+function BudgetBars({ project, s, message }: { project: Project; s: ReturnType<typeof summary>; message: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* clipboard blocked: nothing to do */
+    }
+  };
   const max = project.budgetHours + s.outHours + s.unclearHours;
   const w = (v: number) => `${(v / max) * 100}%`;
   return (
@@ -267,6 +277,9 @@ function BudgetBars({ project, s }: { project: Project; s: ReturnType<typeof sum
         <span><i className="key unclear" />Unclear +{fmtH(s.unclearHours)}</span>
       </div>
       <p>If every open request is built, the project grows by {pct((s.outHours + s.unclearHours) / project.budgetHours)} at the same fixed price.</p>
+      {s.count.out > 0 && (
+        <button type="button" className="copy clientCopy" onClick={copy}>{copied ? <><Check size={13} /> Copied</> : <><Copy size={13} /> Copy message to the client</>}</button>
+      )}
     </div>
   );
 }
@@ -457,7 +470,7 @@ function Register({ project, all }: { project: Project; all: Row[] }) {
 // ---------- try it ----------
 
 const EXAMPLES = [
-  { title: "WhatsApp reminders", body: "Could reminders go out on WhatsApp instead of email?" },
+  { title: "SMS reminders", body: "Could reminders go out by SMS instead of email?" },
   { title: "Reschedule from the confirmation email", body: "Add a link in the booking confirmation email so patients can reschedule." },
   { title: "Attach X-rays to treatment history", body: "Patients want to upload their old X-rays into the treatment history." },
 ];

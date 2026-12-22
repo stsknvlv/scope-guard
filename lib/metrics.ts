@@ -98,3 +98,25 @@ export function clausePressure(project: Project, all: Row[]) {
 
 export const fmtUsd = (v: number) => (v >= 10000 ? `$${(v / 1000).toFixed(1)}k` : `$${Math.round(v).toLocaleString("en-US")}`);
 export const fmtH = (v: number) => `${Math.round(v)}h`;
+
+/** One ready-to-send message listing every out-of-scope request that has not been declined. */
+export function clientSummary(project: Project, all: Row[]) {
+  const s = summary(project, all);
+  const items = all.filter((r) => r.a.verdict === "out" && r.status !== "Declined");
+  const lines = items.map((r) => `- ${r.title} (asked by ${r.from}): about ${fmtH(r.a.hours)}, ${fmtUsd(r.a.hours * project.rate)}${r.leaked ? " - work already started" : ""}`);
+  return [
+    `Subject: ${project.name}: requests outside the agreed scope`,
+    "",
+    `Hi ${project.client} team,`,
+    "",
+    `These ${items.length} requests go beyond what our statement of work covers:`,
+    "",
+    ...lines,
+    "",
+    `Total: about ${fmtH(s.outHours)}, ${fmtUsd(s.outCost)} at $${project.rate}/h, roughly ${s.scheduleDays} working days.`,
+    "",
+    "Could you tell us which of these you want to approve as a change request? We will agree the price and dates before any further extra work.",
+    "",
+    "Best regards",
+  ].join("\n");
+}

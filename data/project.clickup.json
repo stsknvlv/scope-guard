@@ -265,11 +265,10 @@
       "kind": "exclusion",
       "title": "SMS and push",
       "extraHours": 28,
-      "text": "SMS, WhatsApp and push notifications.",
+      "text": "SMS and push notifications.",
       "keywords": [
         "sms",
         "text message",
-        "whatsapp",
         "push notification",
         "push notifications"
       ]

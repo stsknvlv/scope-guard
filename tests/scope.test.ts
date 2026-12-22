@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { changeRequestMarkdown, heuristicAssess, matchClauses, scheduleDays } from "../lib/classify";
 import { demoProject } from "../lib/demo";
-import { cumulative, rows, summary, totalWeeks, weeks } from "../lib/metrics";
+import { clientSummary, cumulative, rows, summary, totalWeeks, weeks } from "../lib/metrics";
 import type { Analysis } from "../lib/types";
 
 const project = demoProject();
@@ -14,7 +14,7 @@ test("the demo project is deterministic and every request has a hand label", () 
 });
 
 test("an excluded channel is out of scope and cites the exclusion", () => {
-  const a = check("Reminders on WhatsApp", "Send reminders by WhatsApp instead of email.");
+  const a = check("Reminders by SMS", "Send reminders by SMS instead of email.");
   assert.equal(a.verdict, "out");
   assert.equal(a.clauseIds[0], "4.2");
   assert.ok(a.changeRequest);
@@ -66,4 +66,14 @@ test("summary leaves declined requests out and counts work built without a CR", 
   assert.equal(pts.length, weeks(project));
   assert.ok(weeks(project) < totalWeeks(project));
   assert.equal(pts[pts.length - 1].out, s.outHours);
+});
+
+test("the client message lists every open out-of-scope request with the total", () => {
+  const analysis = { source: "heuristic" as const, generatedAt: "", assessments: project.requests.map((r) => heuristicAssess(r, project)) };
+  const all = rows(project, analysis);
+  const text = clientSummary(project, all);
+  const out = all.filter((r) => r.a.verdict === "out" && r.status !== "Declined");
+  assert.equal(text.split("\n").filter((l) => l.startsWith("- ")).length, out.length);
+  assert.ok(out.every((r) => text.includes(r.title)));
+  assert.match(text, /Total: about \d+h/);
 });

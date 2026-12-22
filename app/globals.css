@@ -334,3 +334,15 @@ h1 em { color: #8fb4ff; }
 .luSend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .luOk { font-size: 13px; color: #2f7d4f; }
 .luErr { font-size: 13px; color: #b3412f; }
+
+/* ---------- motion: the budget fills up once, panels settle when opened ---------- */
+.clientCopy { justify-self: start; }
+.budgetRow .fill { animation: grow 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.budgetRow .fill.out { animation-delay: 0.5s; }
+.budgetRow .fill.unclear { animation-delay: 0.95s; }
+.detail { animation: settle 0.22s ease-out; }
+.modal { animation: settle 0.22s ease-out; }
+.luBubble, .askAnswer { animation: settle 0.3s ease-out; }
+@keyframes grow { from { width: 0; } }
+@keyframes settle { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .budgetRow .fill, .detail, .modal, .luBubble, .askAnswer { animation: none; } }

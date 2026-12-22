@@ -86,8 +86,8 @@ const clauses: Clause[] = [
   },
   {
     id: "4.2", kind: "exclusion", title: "SMS and push", extraHours: 28,
-    text: "SMS, WhatsApp and push notifications.",
-    keywords: ["sms", "text message", "whatsapp", "push notification", "push notifications"],
+    text: "SMS and push notifications.",
+    keywords: ["sms", "text message", "push notification", "push notifications"],
   },
   {
     id: "4.3", kind: "exclusion", title: "Localisation", extraHours: 90,
